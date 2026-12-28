@@ -48,7 +48,7 @@
       </nav>
       <div class="flex items-center gap-2">
         <button id="loginBtn" class="rounded-full border border-border bg-white px-3 py-2 text-xs font-medium">Masuk</button>
-        <button id="addBtn" class="rounded-full bg-ink px-4 py-2 text-xs font-medium text-paper sm:text-sm">+ <span class="hidden sm:inline">Tambah Cerita</span><span class="sm:hidden">Tulis</span></button>
+        <button id="addBtn" class="hidden rounded-full bg-ink px-4 py-2 text-xs font-medium text-paper sm:text-sm">+ <span class="hidden sm:inline">Tambah Cerita</span><span class="sm:hidden">Tulis</span></button>
         <button id="menuBtn" class="ml-1 p-2 md:hidden" aria-label="Buka menu">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="1.8" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
@@ -133,42 +133,83 @@
     </section>
   </main>
 
-  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 px-4 backdrop-blur-sm">
-    <div class="w-full max-w-lg rounded-3xl border border-border bg-paper p-6 shadow-2xl sm:p-8">
-      <div class="mb-6 flex items-center justify-between"><h2 class="font-serif text-2xl">Tambah Cerita Baru</h2><button id="closeModal" class="text-2xl leading-none text-muted">&times;</button></div>
-      <form id="storyForm" class="space-y-4">
-        <input name="title" required placeholder="Judul cerita" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
-        <input name="city" required placeholder="Kota / Destinasi" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
-        <input name="date" type="date" required class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
-        <div>
-          <label for="storyImage" class="mb-1 block text-xs font-medium text-ink">Foto (opsional)</label>
-          <input id="storyImage" name="image" type="file" accept="image/*" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-3 file:py-1 file:text-xs file:text-paper">
-          <p class="mt-1 text-xs text-muted">Pilih foto dari perangkat. Foto dikompres sebelum disimpan.</p>
-        </div>
-        <textarea name="excerpt" required rows="4" placeholder="Ringkasan perjalanan" class="w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></textarea>
-        <button class="w-full rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-torii">Simpan Cerita</button>
+  <div id="dataError" role="alert" class="fixed bottom-4 left-4 right-4 z-40 hidden rounded-xl border border-red-200 bg-white p-4 text-sm text-red-800 shadow-lg"></div>
+
+  <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 px-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl border border-border bg-paper p-6 shadow-2xl sm:p-8">
+      <div class="mb-6 flex items-center justify-between"><h2 class="font-serif text-2xl">Masuk sebagai Pemilik</h2><button id="closeLoginModal" class="text-2xl leading-none text-muted" type="button">&times;</button></div>
+      <form id="loginForm" class="space-y-4">
+        <input name="email" type="email" required autocomplete="username" placeholder="Email pemilik" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <input name="password" type="password" required autocomplete="current-password" placeholder="Password" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <button class="w-full rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-torii">Masuk</button>
       </form>
     </div>
   </div>
 
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 px-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl border border-border bg-paper p-6 shadow-2xl sm:p-8">
+      <div class="mb-6 flex items-center justify-between"><h2 id="storyModalTitle" class="font-serif text-2xl">Tambah Cerita Baru</h2><button id="closeModal" type="button" class="text-2xl leading-none text-muted">&times;</button></div>
+      <form id="storyForm" class="space-y-4">
+        <input name="id" type="hidden">
+        <input name="title" required placeholder="Judul cerita" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <input name="city" required placeholder="Kota / Destinasi" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <input name="date" type="date" required class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <div id="currentPhotoWrap" class="hidden">
+          <img id="currentPhoto" alt="Foto cerita saat ini" class="mb-2 max-h-40 rounded-xl object-cover">
+          <label class="inline-flex items-center gap-2 text-xs text-muted"><input name="removeImage" type="checkbox"> Hapus foto saat ini</label>
+        </div>
+        <div>
+          <label for="storyImage" class="mb-1 block text-xs font-medium text-ink">Foto (opsional)</label>
+          <input id="storyImage" name="image" type="file" accept="image/*" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-3 file:py-1 file:text-xs file:text-paper">
+          <p class="mt-1 text-xs text-muted">Pilih foto dari perangkat. Foto akan tampil untuk semua pengunjung.</p>
+        </div>
+        <textarea name="excerpt" required rows="4" placeholder="Ringkasan perjalanan" class="w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></textarea>
+        <button id="saveStoryBtn" class="w-full rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-torii">Simpan Cerita</button>
+        <button id="deleteStoryBtn" type="button" class="hidden w-full rounded-full border border-red-200 px-5 py-3 text-sm font-medium text-red-700 hover:bg-red-50">Hapus Cerita</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const defaultStories = [
-      { id: 1, title: "Sepi yang Ramai di Asakusa", city: "Tokyo", date: "14 April 2025", excerpt: "", image: "" },
-      { id: 2, title: "Embun Pagi di Kawaguchiko", city: "Fuji", date: "08 April 2025", excerpt: "", image: "" },
-      { id: 3, title: "Jalan Hijau Kamikochi", city: "Kamikochi", date: "22 Mei 2025", excerpt: "", image: "" },
-      { id: 4, title: "Hokkaido di Bawah Salju", city: "Hokkaido", date: "18 Februari 2025", excerpt: "", image: "" },
-      { id: 5, title: "Keheningan Kuil Kyoto", city: "Kyoto", date: "03 Maret 2025", excerpt: "", image: "" },
-      { id: 6, title: "Langit Biru Happo-One", city: "Hakuba", date: "29 Januari 2025", excerpt: "", image: "" }
-    ];
-    let stories = JSON.parse(localStorage.getItem("bayuStories") || "null") || defaultStories;
-    stories = stories.map(story => story.id >= 1 && story.id <= 6 ? { ...story, excerpt: "", image: "" } : story);
-    localStorage.setItem("bayuStories", JSON.stringify(stories));
+    if (!window.supabase?.createClient) {
+      const errorBanner = document.querySelector("#dataError");
+      errorBanner.textContent = "Gagal memuat layanan login. Periksa koneksi internet lalu muat ulang halaman.";
+      errorBanner.classList.remove("hidden");
+    } else {
+    const SUPABASE_URL = "https://ueoluttikhmnslfuffob.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3_CRaHi6tCMZasqWhU_3VA_q6tO-LUp";
+    const PHOTO_BUCKET = "bayu-journey";
+    const database = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    let stories = [];
     let activeCity = "Semua";
+    let currentUser = null;
+    let isOwner = false;
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function mapStory(row) {
+      const photo = row.image_path
+        ? database.storage.from(PHOTO_BUCKET).getPublicUrl(row.image_path).data.publicUrl
+        : "";
+      const date = new Date(`${row.visit_date}T00:00:00`).toLocaleDateString("id-ID", {
+        day: "2-digit", month: "long", year: "numeric"
+      });
+      return { id: row.id, title: row.title, city: row.city, date, dateValue: row.visit_date, excerpt: row.excerpt, image: photo, imagePath: row.image_path };
+    }
 
     function card(story) {
-      return `<article class="card group cursor-pointer overflow-hidden rounded-2xl border border-border bg-white" data-title="${story.title}">
-        ${story.image ? `<div class="aspect-[4/3] overflow-hidden"><img src="${story.image}" alt="${story.title}" class="h-full w-full object-cover"></div>` : ""}
-        <div class="p-5"><div class="mb-2 flex items-center gap-2 text-[10px] uppercase tracking-[.16em] text-torii"><span>${story.city}</span><span class="h-1 w-1 rounded-full bg-border"></span><span class="text-muted">${story.date}</span></div><h3 class="mb-2 font-serif text-xl">${story.title}</h3>${story.excerpt ? `<p class="text-sm leading-relaxed text-muted">${story.excerpt}</p>` : ""}</div>
+      const editButton = isOwner
+        ? `<button type="button" data-edit-story="${escapeHtml(story.id)}" class="absolute right-3 top-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-xs font-medium text-ink shadow hover:text-torii">Edit</button>`
+        : "";
+      return `<article class="card group relative cursor-pointer overflow-hidden rounded-2xl border border-border bg-white" data-title="${escapeHtml(story.title)}">
+        ${editButton}
+        ${story.image ? `<div class="aspect-[4/3] overflow-hidden"><img src="${escapeHtml(story.image)}" alt="${escapeHtml(story.title)}" class="h-full w-full object-cover"></div>` : ""}
+        <div class="p-5"><div class="mb-2 flex items-center gap-2 text-[10px] uppercase tracking-[.16em] text-torii"><span>${escapeHtml(story.city)}</span><span class="h-1 w-1 rounded-full bg-border"></span><span class="text-muted">${escapeHtml(story.date)}</span></div><h3 class="mb-2 font-serif text-xl">${escapeHtml(story.title)}</h3>${story.excerpt ? `<p class="text-sm leading-relaxed text-muted">${escapeHtml(story.excerpt)}</p>` : ""}</div>
       </article>`;
     }
 
@@ -176,11 +217,50 @@
       document.querySelector("#featured").innerHTML = stories.slice(0,3).map(card).join("");
       document.querySelector("#storyCount").textContent = stories.length;
       const cities = ["Semua", ...new Set(stories.map(s => s.city))];
-      document.querySelector("#filters").innerHTML = cities.map(city => `<button data-city="${city}" class="whitespace-nowrap rounded-full px-4 py-2 text-xs ${activeCity === city ? "bg-ink text-paper" : "border border-border bg-white text-muted"}">${city}</button>`).join("");
+      document.querySelector("#filters").innerHTML = cities.map(city => `<button data-city="${escapeHtml(city)}" class="whitespace-nowrap rounded-full px-4 py-2 text-xs ${activeCity === city ? "bg-ink text-paper" : "border border-border bg-white text-muted"}">${escapeHtml(city)}</button>`).join("");
       const filtered = activeCity === "Semua" ? stories : stories.filter(s => s.city === activeCity);
       document.querySelector("#journeyGrid").innerHTML = filtered.map(card).join("");
       document.querySelector("#filteredCount").textContent = `${filtered.length} entri`;
-      document.querySelector("#galleryGrid").innerHTML = stories.map(s => `<article class="card group overflow-hidden rounded-2xl border border-border bg-white">${s.image ? `<div class="aspect-[4/3] overflow-hidden"><img src="${s.image}" alt="${s.title}" class="h-full w-full object-cover"></div>` : ""}<div class="p-4"><p class="text-[10px] uppercase tracking-[.15em] text-torii">${s.city}</p><h3 class="mt-1 font-serif text-lg">${s.title}</h3></div></article>`).join("");
+      document.querySelector("#galleryGrid").innerHTML = stories.map(s => `<article class="card group relative overflow-hidden rounded-2xl border border-border bg-white">${isOwner ? `<button type="button" data-edit-story="${escapeHtml(s.id)}" class="absolute right-3 top-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-xs font-medium text-ink shadow hover:text-torii">Edit</button>` : ""}${s.image ? `<div class="aspect-[4/3] overflow-hidden"><img src="${escapeHtml(s.image)}" alt="${escapeHtml(s.title)}" class="h-full w-full object-cover"></div>` : ""}<div class="p-4"><p class="text-[10px] uppercase tracking-[.15em] text-torii">${escapeHtml(s.city)}</p><h3 class="mt-1 font-serif text-lg">${escapeHtml(s.title)}</h3></div></article>`).join("");
+    }
+
+    function showError(message) {
+      const banner = document.querySelector("#dataError");
+      banner.textContent = message;
+      banner.classList.remove("hidden");
+    }
+
+    async function loadStories() {
+      const { data, error } = await database.from("stories").select("*").order("visit_date", { ascending: false });
+      if (error) {
+        stories = [];
+        showError(`Cerita belum dapat dimuat. Pastikan setup Supabase sudah dijalankan. ${error.message}`);
+      } else {
+        document.querySelector("#dataError").classList.add("hidden");
+        stories = data.map(mapStory);
+      }
+      render();
+    }
+
+    function updateAuthUI() {
+      document.querySelector("#loginBtn").textContent = isOwner ? "Keluar" : "Masuk";
+      document.querySelector("#addBtn").classList.toggle("hidden", !isOwner);
+      render();
+    }
+
+    async function syncSession(session) {
+      currentUser = session?.user ?? null;
+      isOwner = false;
+      if (currentUser) {
+        const { data, error } = await database.rpc("is_site_admin");
+        if (error) {
+          showError(`Gagal memeriksa akses pemilik. ${error.message}`);
+        } else {
+          isOwner = data === true;
+        }
+      }
+      updateAuthUI();
+      await loadStories();
     }
 
     function showView(route) {
@@ -206,12 +286,7 @@
       const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.72));
       if (!blob) throw new Error("Foto gagal dikompres. Coba pilih foto lain.");
       if (blob.size > 600_000) throw new Error("Ukuran foto masih terlalu besar. Coba foto yang lebih kecil.");
-      return await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(new Error("Foto gagal dibaca."));
-        reader.readAsDataURL(blob);
-      });
+      return blob;
     }
 
     document.querySelectorAll("[data-route]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); showView(el.dataset.route); history.replaceState(null, "", `#${el.dataset.route}`); }));
@@ -221,35 +296,138 @@
     const modal = document.querySelector("#modal");
     function openModal() { modal.classList.remove("hidden"); modal.classList.add("flex"); }
     function closeModal() { modal.classList.add("hidden"); modal.classList.remove("flex"); }
-    document.querySelector("#addBtn").addEventListener("click", openModal);
+    const loginModal = document.querySelector("#loginModal");
+    function openLoginModal() { loginModal.classList.remove("hidden"); loginModal.classList.add("flex"); }
+    function closeLoginModal() { loginModal.classList.add("hidden"); loginModal.classList.remove("flex"); }
+
+    function openStoryModal(story = null) {
+      const form = document.querySelector("#storyForm");
+      form.reset();
+      form.elements.id.value = story?.id ?? "";
+      form.elements.title.value = story?.title ?? "";
+      form.elements.city.value = story?.city ?? "";
+      form.elements.date.value = story?.dateValue ?? "";
+      form.elements.excerpt.value = story?.excerpt ?? "";
+      form.elements.removeImage.checked = false;
+      document.querySelector("#storyModalTitle").textContent = story ? "Edit Cerita" : "Tambah Cerita Baru";
+      document.querySelector("#saveStoryBtn").textContent = story ? "Simpan Perubahan" : "Simpan Cerita";
+      document.querySelector("#deleteStoryBtn").classList.toggle("hidden", !story);
+      document.querySelector("#currentPhotoWrap").classList.toggle("hidden", !story?.image);
+      if (story?.image) document.querySelector("#currentPhoto").src = story.image;
+      openModal();
+    }
+
+    document.querySelector("#addBtn").addEventListener("click", () => openStoryModal());
     document.querySelector("#closeModal").addEventListener("click", closeModal);
+    document.querySelector("#closeLoginModal").addEventListener("click", closeLoginModal);
     modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-    document.querySelector("#storyForm").addEventListener("submit", async e => {
+    loginModal.addEventListener("click", e => { if (e.target === loginModal) closeLoginModal(); });
+    document.querySelector("#loginBtn").addEventListener("click", async () => {
+      if (!isOwner) return openLoginModal();
+      const { error } = await database.auth.signOut();
+      if (error) alert(`Gagal keluar: ${error.message}`);
+    });
+
+    document.querySelector("#loginForm").addEventListener("submit", async e => {
       e.preventDefault();
       const data = new FormData(e.target);
-      const dateValue = data.get("date");
+      const { error } = await database.auth.signInWithPassword({ email: data.get("email"), password: data.get("password") });
+      if (error) {
+        alert(`Gagal masuk: ${error.message}`);
+        return;
+      }
+      const { data: allowed, error: accessError } = await database.rpc("is_site_admin");
+      if (accessError || allowed !== true) {
+        await database.auth.signOut();
+        alert("Email ini belum terdaftar sebagai pemilik website.");
+        return;
+      }
+      e.target.reset();
+      closeLoginModal();
+    });
+
+    document.addEventListener("click", e => {
+      const button = e.target.closest("[data-edit-story]");
+      if (!button || !isOwner) return;
+      const story = stories.find(item => String(item.id) === button.dataset.editStory);
+      if (story) openStoryModal(story);
+    });
+
+    document.querySelector("#storyForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!isOwner) {
+        alert("Masuk sebagai pemilik untuk mengubah cerita.");
+        return;
+      }
+      const data = new FormData(e.target);
       const file = data.get("image");
-      let image = "";
+      const storyId = data.get("id");
+      const existing = stories.find(item => String(item.id) === storyId);
+      let imagePath = data.get("removeImage") ? null : (existing?.imagePath ?? null);
+      let uploadedPath = null;
       try {
-        if (file instanceof File && file.size > 0) image = await prepareImage(file);
+        if (file instanceof File && file.size > 0) {
+          const blob = await prepareImage(file);
+          uploadedPath = `${crypto.randomUUID()}.jpg`;
+          const { error: uploadError } = await database.storage.from(PHOTO_BUCKET).upload(uploadedPath, blob, {
+            contentType: "image/jpeg",
+            cacheControl: "31536000"
+          });
+          if (uploadError) throw uploadError;
+          imagePath = uploadedPath;
+        }
+        const record = {
+          title: data.get("title"),
+          city: data.get("city"),
+          visit_date: data.get("date"),
+          excerpt: data.get("excerpt"),
+          image_path: imagePath
+        };
+        const result = storyId
+          ? await database.from("stories").update(record).eq("id", storyId)
+          : await database.from("stories").insert(record);
+        if (result.error) throw result.error;
       } catch (error) {
-        alert(error instanceof Error ? error.message : "Foto gagal diproses.");
+        if (uploadedPath) await database.storage.from(PHOTO_BUCKET).remove([uploadedPath]);
+        alert(`Cerita gagal disimpan: ${error instanceof Error ? error.message : "Terjadi kesalahan."}`);
         return;
       }
-      const newStory = { id: Date.now(), title: data.get("title"), city: data.get("city"), date: new Date(dateValue).toLocaleDateString("id-ID", { day:"2-digit", month:"long", year:"numeric" }), excerpt: data.get("excerpt"), image };
-      try {
-        localStorage.setItem("bayuStories", JSON.stringify([newStory, ...stories]));
-      } catch (error) {
-        alert(error instanceof DOMException && error.name === "QuotaExceededError" ? "Penyimpanan browser penuh. Hapus beberapa cerita/foto lalu coba lagi." : "Cerita gagal disimpan di browser.");
+      if (existing?.imagePath && existing.imagePath !== imagePath) {
+        const { error } = await database.storage.from(PHOTO_BUCKET).remove([existing.imagePath]);
+        if (error) showError(`Cerita tersimpan, tetapi foto lama belum berhasil dihapus. ${error.message}`);
+      }
+      e.target.reset();
+      closeModal();
+      activeCity = "Semua";
+      await loadStories();
+      showView("perjalanan");
+      history.replaceState(null, "", "#perjalanan");
+    });
+
+    document.querySelector("#deleteStoryBtn").addEventListener("click", async () => {
+      const form = document.querySelector("#storyForm");
+      const story = stories.find(item => String(item.id) === form.elements.id.value);
+      if (!story || !isOwner || !confirm(`Hapus cerita "${story.title}"?`)) return;
+      const { error } = await database.from("stories").delete().eq("id", story.id);
+      if (error) {
+        alert(`Cerita gagal dihapus: ${error.message}`);
         return;
       }
-      stories.unshift(newStory);
-      e.target.reset(); closeModal(); activeCity = "Semua"; render(); showView("perjalanan"); history.replaceState(null, "", "#perjalanan");
+      if (story.imagePath) {
+        const { error: photoError } = await database.storage.from(PHOTO_BUCKET).remove([story.imagePath]);
+        if (photoError) showError(`Cerita terhapus, tetapi foto lama belum berhasil dihapus. ${photoError.message}`);
+      }
+      closeModal();
+      await loadStories();
+    });
+
+    database.auth.onAuthStateChange((_event, session) => {
+      setTimeout(() => { void syncSession(session); }, 0);
     });
 
     const initial = location.hash.replace("#", "");
     if (["beranda","perjalanan","galeri","tentang"].includes(initial)) showView(initial);
-    render();
+    }
   </script>
 </body>
 </html>
