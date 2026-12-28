@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bayu's Journey - Catatan Perjalanan di Jepang</title>
+  <meta name="description" content="Jurnal perjalanan Bayu menjelajahi kota, kuil, pegunungan, dan sudut tenang Jepang." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ["Inter", "sans-serif"], serif: ["Newsreader", "serif"] },
+          colors: { paper: "#FAF9F6", ink: "#1C1917", muted: "#78716C", border: "#E7E5E4", torii: "#B91C1C" }
+        }
+      }
+    };
+  </script>
+  <style>
+    :html { scroll-behavior: smooth; }
+    body { margin: 0; background: #FAF9F6; color: #1C1917; }
+    .view { display: none; animation: enter .35s ease; }
+    .view.active { display: block; }
+    @keyframes enter { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+    .card img { transition: transform .55s ease; }
+    .card:hover img { transform: scale(1.035); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="font-sans antialiased">
+  <header class="sticky top-0 z-40 border-b border-border bg-paper/90 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-20 sm:px-8">
+      <a href="#beranda" class="flex items-center gap-2.5" data-route="beranda">
+        <span class="h-2.5 w-2.5 rounded-full bg-torii"></span>
+        <div>
+          <span class="block font-serif text-xl leading-tight">Bayu's Journey</span>
+          <span class="hidden text-[9px] uppercase tracking-[.22em] text-muted sm:block">Journeys in Japan</span>
+        </div>
+      </a>
+      <nav class="hidden items-center gap-8 text-sm font-medium text-muted md:flex">
+        <a href="#beranda" data-route="beranda" class="nav hover:text-ink">Beranda</a>
+        <a href="#perjalanan" data-route="perjalanan" class="nav hover:text-ink">Perjalanan</a>
+        <a href="#galeri" data-route="galeri" class="nav hover:text-ink">Galeri</a>
+        <a href="#tentang" data-route="tentang" class="nav hover:text-ink">Tentang</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="loginBtn" class="rounded-full border border-border bg-white px-3 py-2 text-xs font-medium">Masuk</button>
+        <button id="addBtn" class="rounded-full bg-ink px-4 py-2 text-xs font-medium text-paper sm:text-sm">+ <span class="hidden sm:inline">Tambah Cerita</span><span class="sm:hidden">Tulis</span></button>
+        <button id="menuBtn" class="ml-1 p-2 md:hidden" aria-label="Buka menu">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="1.8" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileNav" class="hidden border-t border-border px-5 py-3 md:hidden">
+      <a href="#beranda" data-route="beranda" class="block rounded-lg px-3 py-2.5 text-sm">Beranda</a>
+      <a href="#perjalanan" data-route="perjalanan" class="block rounded-lg px-3 py-2.5 text-sm">Perjalanan</a>
+      <a href="#galeri" data-route="galeri" class="block rounded-lg px-3 py-2.5 text-sm">Galeri</a>
+      <a href="#tentang" data-route="tentang" class="block rounded-lg px-3 py-2.5 text-sm">Tentang</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="beranda" class="view active">
+      <div class="mx-auto max-w-6xl px-5 pb-16 pt-8 sm:px-8 sm:pt-12">
+        <div class="relative flex min-h-[420px] items-end overflow-hidden rounded-3xl border border-border bg-ink text-paper shadow-lg sm:min-h-[500px]">
+          <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1600&q=80" alt="Tokyo malam hari" class="absolute inset-0 h-full w-full object-cover opacity-70">
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent"></div>
+          <div class="relative z-10 max-w-2xl p-6 sm:p-10 md:p-12">
+            <div class="mb-3 flex items-center gap-2 text-[11px] uppercase tracking-[.22em] text-paper/80"><span class="h-1.5 w-1.5 rounded-full bg-torii"></span>Jurnal Perjalanan Pribadi</div>
+            <h1 class="mb-4 font-serif text-4xl leading-tight sm:text-5xl">Di Bawah Bayang-Bayang &amp; Sudut Negeri Sakura</h1>
+            <p class="mb-7 max-w-xl text-sm leading-relaxed text-paper/80 sm:text-base">Catatan menyusuri kota klasik, kuil bersejarah, pegunungan Alpen Jepang, dan sudut tenang yang meninggalkan cerita.</p>
+            <div class="flex flex-wrap gap-3">
+              <a href="#perjalanan" data-route="perjalanan" class="rounded-full bg-paper px-6 py-3 text-xs font-medium text-ink hover:bg-torii hover:text-paper sm:text-sm">Mulai Menjelajahi →</a>
+              <a href="#galeri" data-route="galeri" class="rounded-full border border-paper/40 bg-white/10 px-6 py-3 text-xs font-medium backdrop-blur sm:text-sm">Lihat Galeri</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-2 gap-4 sm:mt-10 md:grid-cols-4">
+          <div class="rounded-2xl border border-border bg-white p-5"><p id="storyCount" class="font-serif text-4xl">7</p><p class="mt-1 text-xs uppercase tracking-[.15em] text-muted">Catatan Cerita</p></div>
+          <div class="rounded-2xl border border-border bg-white p-5"><p class="font-serif text-4xl">6+</p><p class="mt-1 text-xs uppercase tracking-[.15em] text-muted">Destinasi Ikonik</p></div>
+          <div class="rounded-2xl border border-border bg-white p-5"><p class="font-serif text-4xl">4</p><p class="mt-1 text-xs uppercase tracking-[.15em] text-muted">Musim Jepang</p></div>
+          <div class="rounded-2xl border border-border bg-white p-5"><p class="font-serif text-4xl text-torii">∞</p><p class="mt-1 text-xs uppercase tracking-[.15em] text-muted">Kenangan</p></div>
+        </div>
+
+        <div class="mt-14 sm:mt-16">
+          <div class="mb-8 flex items-end justify-between">
+            <div><p class="mb-1 text-[11px] font-medium uppercase tracking-[.2em] text-torii">Terbaru di Jurnal</p><h2 class="font-serif text-3xl">Cerita Terbaru</h2></div>
+            <a href="#perjalanan" data-route="perjalanan" class="text-xs text-muted hover:text-torii sm:text-sm">Lihat semua →</a>
+          </div>
+          <div id="featured" class="grid gap-8 md:grid-cols-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="perjalanan" class="view">
+      <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+        <div class="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div><p class="mb-2 text-[11px] font-medium uppercase tracking-[.2em] text-torii">Arsip Cerita</p><h1 class="mb-2 font-serif text-4xl sm:text-5xl">Semua Perjalanan</h1><p class="max-w-xl text-sm text-muted">Kumpulan catatan tempat, suasana, dan tips kecil dari setiap langkah di Jepang.</p></div>
+          <span id="filteredCount" class="text-xs uppercase tracking-[.18em] text-muted"></span>
+        </div>
+        <div id="filters" class="no-scrollbar mb-8 flex gap-2 overflow-x-auto border-b border-border pb-4"></div>
+        <div id="journeyGrid" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <section id="galeri" class="view">
+      <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+        <div class="mb-10"><p class="mb-2 text-[11px] font-medium uppercase tracking-[.2em] text-torii">Arsip Visual</p><h1 class="mb-2 font-serif text-4xl sm:text-5xl">Galeri Foto</h1><p class="text-sm text-muted">Sorotan perjalanan dalam beberapa gambar pilihan.</p></div>
+        <div id="galleryGrid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <section id="tentang" class="view">
+      <div class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
+        <p class="mb-2 text-[11px] font-medium uppercase tracking-[.2em] text-torii">Tentang Jurnal</p>
+        <h1 class="mb-8 font-serif text-4xl sm:text-5xl">Bayu's Journey</h1>
+        <div class="mb-10 rounded-3xl border border-border bg-white p-6 sm:p-10">
+          <p class="mb-5 font-serif text-2xl leading-relaxed">“Perjalanan terbaik bukan hanya tentang seberapa jauh kita melangkah, melainkan seberapa tenang kita mengingat setiap sudutnya.”</p>
+          <p class="text-sm leading-relaxed text-muted sm:text-base"><strong class="text-ink">Bayu's Journey</strong> mendokumentasikan kisah, pemandangan, dan catatan kecil selama menjelajahi Jepang—dari kemegahan Gunung Fuji, ketenangan Kamikochi, hingga suasana klasik Asakusa.</p>
+        </div>
+        <h2 class="mb-6 font-serif text-2xl">Highlight Rute Perjalanan</h2>
+        <div class="space-y-4">
+          <div class="flex items-start gap-4 rounded-2xl border border-border bg-white p-5"><span class="shrink-0 rounded-full bg-red-50 px-3 py-1 text-xs text-torii">01</span><div><h3 class="text-sm font-medium sm:text-base">Tokyo &amp; Asakusa</h3><p class="mt-1 text-sm text-muted">Menyusuri Kuil Senso-ji, gerbang Kaminarimon, dan suasana malam ibu kota.</p></div></div>
+          <div class="flex items-start gap-4 rounded-2xl border border-border bg-white p-5"><span class="shrink-0 rounded-full bg-red-50 px-3 py-1 text-xs text-torii">02</span><div><h3 class="text-sm font-medium sm:text-base">Fuji-san &amp; Daisen</h3><p class="mt-1 text-sm text-muted">Menikmati siluet simetris Gunung Fuji di timur dan "Hoki Fuji" di barat.</p></div></div>
+          <div class="flex items-start gap-4 rounded-2xl border border-border bg-white p-5"><span class="shrink-0 rounded-full bg-red-50 px-3 py-1 text-xs text-torii">03</span><div><h3 class="text-sm font-medium sm:text-base">Alpen Utara</h3><p class="mt-1 text-sm text-muted">Udara jernih Kamikochi, Kolam Taisho, dan puncak Happo-One.</p></div></div>
+        </div>
+        <div class="mt-10 flex items-center justify-between border-t border-border pt-6"><a href="mailto:halo@bayusjourney.id" class="rounded-full bg-ink px-5 py-2.5 text-xs text-paper hover:bg-torii sm:text-sm">halo@bayusjourney.id</a><span class="text-xs text-muted">Jepang · Indonesia</span></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 px-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl border border-border bg-paper p-6 shadow-2xl sm:p-8">
+      <div class="mb-6 flex items-center justify-between"><h2 class="font-serif text-2xl">Tambah Cerita Baru</h2><button id="closeModal" class="text-2xl leading-none text-muted">&times;</button></div>
+      <form id="storyForm" class="space-y-4">
+        <input name="title" required placeholder="Judul cerita" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <input name="city" required placeholder="Kota / Destinasi" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <input name="date" type="date" required class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <textarea name="excerpt" required rows="4" placeholder="Ringkasan perjalanan" class="w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></textarea>
+        <button class="w-full rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-torii">Simpan Cerita</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const defaultStories = [
+      { id: 1, title: "Sepi yang Ramai di Asakusa", city: "Tokyo", date: "14 April 2025", excerpt: "Lampion merah, aroma dupa, dan ritme pagi di gang-gang kecil sekitar Senso-ji.", image: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80" },
+      { id: 2, title: "Embun Pagi di Kawaguchiko", city: "Fuji", date: "08 April 2025", excerpt: "Di tepi danau, Fuji-san muncul perlahan ketika kabut mulai menyingkir.", image: "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=900&q=80" },
+      { id: 3, title: "Jalan Hijau Kamikochi", city: "Kamikochi", date: "22 Mei 2025", excerpt: "Udara dingin, sungai sebening kaca, dan jejak musim panas yang baru lahir.", image: "https://images.unsplash.com/photo-1493780474015-ba834fd0ce2f?auto=format&fit=crop&w=900&q=80" },
+      { id: 4, title: "Hokkaido di Bawah Salju", city: "Hokkaido", date: "18 Februari 2025", excerpt: "Angin salju menyapa, kota membisu, dan lampu-lampu kecil tetap hangat.", image: "https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=900&q=80" },
+      { id: 5, title: "Keheningan Kuil Kyoto", city: "Kyoto", date: "03 Maret 2025", excerpt: "Lorong torii yang basah hujan membawa setiap langkah menuju ketenangan.", image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80" },
+      { id: 6, title: "Langit Biru Happo-One", city: "Hakuba", date: "29 Januari 2025", excerpt: "Jejak perjalanan di atas punggung pegunungan, jauh di atas awan musim dingin.", image: "https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=900&q=80" }
+    ];
+    let stories = JSON.parse(localStorage.getItem("bayuStories") || "null") || defaultStories;
+    let activeCity = "Semua";
+
+    function card(story) {
+      return `<article class="card group cursor-pointer overflow-hidden rounded-2xl border border-border bg-white" data-title="${story.title}">
+        <div class="aspect-[4/3] overflow-hidden"><img src="${story.image}" alt="${story.title}" class="h-full w-full object-cover"></div>
+        <div class="p-5"><div class="mb-2 flex items-center gap-2 text-[10px] uppercase tracking-[.16em] text-torii"><span>${story.city}</span><span class="h-1 w-1 rounded-full bg-border"></span><span class="text-muted">${story.date}</span></div><h3 class="mb-2 font-serif text-xl">${story.title}</h3><p class="text-sm leading-relaxed text-muted">${story.excerpt}</p></div>
+      </article>`;
+    }
+
+    function render() {
+      document.querySelector("#featured").innerHTML = stories.slice(0,3).map(card).join("");
+      document.querySelector("#storyCount").textContent = stories.length;
+      const cities = ["Semua", ...new Set(stories.map(s => s.city))];
+      document.querySelector("#filters").innerHTML = cities.map(city => `<button data-city="${city}" class="whitespace-nowrap rounded-full px-4 py-2 text-xs ${activeCity === city ? "bg-ink text-paper" : "border border-border bg-white text-muted"}">${city}</button>`).join("");
+      const filtered = activeCity === "Semua" ? stories : stories.filter(s => s.city === activeCity);
+      document.querySelector("#journeyGrid").innerHTML = filtered.map(card).join("");
+      document.querySelector("#filteredCount").textContent = `${filtered.length} entri`;
+      document.querySelector("#galleryGrid").innerHTML = stories.map(s => `<article class="card group overflow-hidden rounded-2xl border border-border bg-white"><div class="aspect-[4/3] overflow-hidden"><img src="${s.image}" alt="${s.title}" class="h-full w-full object-cover"></div><div class="p-4"><p class="text-[10px] uppercase tracking-[.15em] text-torii">${s.city}</p><h3 class="mt-1 font-serif text-lg">${s.title}</h3></div></article>`).join("");
+    }
+
+    function showView(route) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelector(`#${route}`)?.classList.add("active");
+      document.querySelector("#mobileNav").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll("[data-route]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); showView(el.dataset.route); history.replaceState(null, "", `#${el.dataset.route}`); }));
+    document.querySelector("#menuBtn").addEventListener("click", () => document.querySelector("#mobileNav").classList.toggle("hidden"));
+    document.querySelector("#filters").addEventListener("click", e => { const b = e.target.closest("[data-city]"); if (!b) return; activeCity = b.dataset.city; render(); });
+
+    const modal = document.querySelector("#modal");
+    function openModal() { modal.classList.remove("hidden"); modal.classList.add("flex"); }
+    function closeModal() { modal.classList.add("hidden"); modal.classList.remove("flex"); }
+    document.querySelector("#addBtn").addEventListener("click", openModal);
+    document.querySelector("#closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.querySelector("#storyForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const dateValue = data.get("date");
+      stories.unshift({ id: Date.now(), title: data.get("title"), city: data.get("city"), date: new Date(dateValue).toLocaleDateString("id-ID", { day:"2-digit", month:"long", year:"numeric" }), excerpt: data.get("excerpt"), image: "https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=900&q=80" });
+      localStorage.setItem("bayuStories", JSON.stringify(stories));
+      e.target.reset(); closeModal(); activeCity = "Semua"; render(); showView("perjalanan"); history.replaceState(null, "", "#perjalanan");
+    });
+
+    const initial = location.hash.replace("#", "");
+    if (["beranda","perjalanan","galeri","tentang"].includes(initial)) showView(initial);
+    render();
+  </script>
+</body>
+</html>
