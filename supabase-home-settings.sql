@@ -83,6 +83,44 @@ alter table public.stories
   add column if not exists best_time text not null default '',
   add column if not exists travel_tips text not null default '';
 
+create table if not exists public.gallery_photos (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  location text not null default '',
+  caption text not null default '',
+  image_path text not null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.gallery_photos enable row level security;
+grant select on public.gallery_photos to anon, authenticated;
+grant insert, update, delete on public.gallery_photos to authenticated;
+
+drop policy if exists "Anyone can read gallery photos" on public.gallery_photos;
+create policy "Anyone can read gallery photos"
+  on public.gallery_photos for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "Site owner can insert gallery photos" on public.gallery_photos;
+create policy "Site owner can insert gallery photos"
+  on public.gallery_photos for insert
+  to authenticated
+  with check (public.is_site_admin());
+
+drop policy if exists "Site owner can update gallery photos" on public.gallery_photos;
+create policy "Site owner can update gallery photos"
+  on public.gallery_photos for update
+  to authenticated
+  using (public.is_site_admin())
+  with check (public.is_site_admin());
+
+drop policy if exists "Site owner can delete gallery photos" on public.gallery_photos;
+create policy "Site owner can delete gallery photos"
+  on public.gallery_photos for delete
+  to authenticated
+  using (public.is_site_admin());
+
 alter table public.site_settings enable row level security;
 grant select on public.site_settings to anon, authenticated;
 grant update on public.site_settings to authenticated;
