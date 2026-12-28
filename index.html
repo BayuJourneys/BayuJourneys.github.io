@@ -518,7 +518,10 @@
         const photos = galleryPhotos.filter(photo => photo.location === activeGalleryLocation);
         grid.innerHTML = `
           <div class="sm:col-span-2 lg:col-span-3">
-            <button type="button" data-close-gallery-folder class="mb-6 rounded-full border border-border bg-white px-4 py-2 text-sm text-muted hover:border-torii hover:text-torii">← Semua Album</button>
+            <div class="mb-6 flex items-center justify-between gap-3">
+              <button type="button" data-close-gallery-folder class="rounded-full border border-border bg-white px-4 py-2 text-sm text-muted hover:border-torii hover:text-torii">← Semua Album</button>
+              ${isOwner ? `<button type="button" data-add-to-gallery-folder="${escapeHtml(activeGalleryLocation)}" class="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-torii">+ Tambah Foto ke Album</button>` : ""}
+            </div>
           </div>
           ${photos.map(photo => `
             <article class="card group relative cursor-pointer overflow-hidden rounded-2xl border border-border bg-white" data-lightbox-id="${escapeHtml(photo.id)}">
@@ -819,6 +822,13 @@
       if (story) openStoryModal(story);
     });
     document.addEventListener("click", e => {
+      const addToFolderButton = e.target.closest("[data-add-to-gallery-folder]");
+      if (addToFolderButton) {
+        if (!isOwner) return;
+        activeGalleryLocation = addToFolderButton.dataset.addToGalleryFolder;
+        openGalleryModal();
+        return;
+      }
       const editFolderButton = e.target.closest("[data-edit-gallery-folder]");
       if (editFolderButton) {
         if (!isOwner) return;
