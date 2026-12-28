@@ -66,12 +66,13 @@
     <section id="beranda" class="view active">
       <div class="mx-auto max-w-6xl px-5 pb-16 pt-8 sm:px-8 sm:pt-12">
         <div class="relative flex min-h-[420px] items-end overflow-hidden rounded-3xl border border-border bg-ink text-paper shadow-lg sm:min-h-[500px]">
-          <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1600&q=80" alt="Tokyo malam hari" class="absolute inset-0 h-full w-full object-cover opacity-70">
+          <img id="heroImage" src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1600&q=80" alt="Sampul Bayu's Journey" class="absolute inset-0 h-full w-full object-cover opacity-70">
           <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent"></div>
+          <button id="editHomeBtn" type="button" class="absolute right-4 top-4 z-20 hidden rounded-full bg-white/95 px-4 py-2 text-xs font-medium text-ink shadow hover:text-torii">Edit Beranda</button>
           <div class="relative z-10 max-w-2xl p-6 sm:p-10 md:p-12">
             <div class="mb-3 flex items-center gap-2 text-[11px] uppercase tracking-[.22em] text-paper/80"><span class="h-1.5 w-1.5 rounded-full bg-torii"></span>Jurnal Perjalanan Pribadi</div>
-            <h1 class="mb-4 font-serif text-4xl leading-tight sm:text-5xl">Di Bawah Bayang-Bayang &amp; Sudut Negeri Sakura</h1>
-            <p class="mb-7 max-w-xl text-sm leading-relaxed text-paper/80 sm:text-base">Catatan menyusuri kota klasik, kuil bersejarah, pegunungan Alpen Jepang, dan sudut tenang yang meninggalkan cerita.</p>
+            <h1 id="heroTitle" class="mb-4 font-serif text-4xl leading-tight sm:text-5xl">Di Bawah Bayang-Bayang &amp; Sudut Negeri Sakura</h1>
+            <p id="heroDescription" class="mb-7 max-w-xl text-sm leading-relaxed text-paper/80 sm:text-base">Catatan menyusuri kota klasik, kuil bersejarah, pegunungan Alpen Jepang, dan sudut tenang yang meninggalkan cerita.</p>
             <div class="flex flex-wrap gap-3">
               <a href="#perjalanan" data-route="perjalanan" class="rounded-full bg-paper px-6 py-3 text-xs font-medium text-ink hover:bg-torii hover:text-paper sm:text-sm">Mulai Menjelajahi →</a>
               <a href="#galeri" data-route="galeri" class="rounded-full border border-paper/40 bg-white/10 px-6 py-3 text-xs font-medium backdrop-blur sm:text-sm">Lihat Galeri</a>
@@ -118,6 +119,15 @@
       <div class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
         <p class="mb-2 text-[11px] font-medium uppercase tracking-[.2em] text-torii">Tentang Jurnal</p>
         <h1 class="mb-8 font-serif text-4xl sm:text-5xl">Bayu's Journey</h1>
+        <div class="relative mb-10 flex flex-col gap-5 rounded-3xl border border-border bg-white p-6 sm:flex-row sm:items-center sm:p-8">
+          <button id="editProfileBtn" type="button" class="absolute right-4 top-4 hidden rounded-full border border-border bg-white px-3 py-1.5 text-xs font-medium text-ink hover:text-torii">Edit Profil</button>
+          <img id="authorPhoto" alt="Foto profil penulis" class="hidden h-28 w-28 rounded-full object-cover">
+          <div class="pr-20 sm:pr-24">
+            <p class="mb-1 text-[10px] uppercase tracking-[.2em] text-torii">Tentang Penulis</p>
+            <h2 id="authorName" class="font-serif text-2xl">Bayu</h2>
+            <p id="authorBio" class="mt-2 text-sm leading-relaxed text-muted">Jurnal perjalanan pribadi menjelajahi kota, kuil, dan pegunungan di Jepang.</p>
+          </div>
+        </div>
         <div class="mb-10 rounded-3xl border border-border bg-white p-6 sm:p-10">
           <p class="mb-5 font-serif text-2xl leading-relaxed">“Perjalanan terbaik bukan hanya tentang seberapa jauh kita melangkah, melainkan seberapa tenang kita mengingat setiap sudutnya.”</p>
           <p class="text-sm leading-relaxed text-muted sm:text-base"><strong class="text-ink">Bayu's Journey</strong> mendokumentasikan kisah, pemandangan, dan catatan kecil selama menjelajahi Jepang—dari kemegahan Gunung Fuji, ketenangan Kamikochi, hingga suasana klasik Asakusa.</p>
@@ -142,6 +152,44 @@
         <input name="email" type="email" required autocomplete="username" placeholder="Email pemilik" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
         <input name="password" type="password" required autocomplete="current-password" placeholder="Password" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
         <button class="w-full rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-torii">Masuk</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="homeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 px-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl border border-border bg-paper p-6 shadow-2xl sm:p-8">
+      <div class="mb-6 flex items-center justify-between"><h2 class="font-serif text-2xl">Edit Beranda</h2><button id="closeHomeModal" type="button" class="text-2xl leading-none text-muted">&times;</button></div>
+      <form id="homeForm" class="space-y-4">
+        <input name="title" required placeholder="Judul Beranda" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <textarea name="description" required rows="3" placeholder="Deskripsi Beranda" class="w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></textarea>
+        <div id="currentHeroPhotoWrap" class="hidden">
+          <img id="currentHeroPhoto" alt="Foto sampul saat ini" class="mb-2 max-h-40 rounded-xl object-cover">
+          <label class="inline-flex items-center gap-2 text-xs text-muted"><input name="removeImage" type="checkbox"> Hapus foto sampul</label>
+        </div>
+        <div>
+          <label for="heroImageFile" class="mb-1 block text-xs font-medium text-ink">Foto sampul baru (opsional)</label>
+          <input id="heroImageFile" name="image" type="file" accept="image/*" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-3 file:py-1 file:text-xs file:text-paper">
+        </div>
+        <button class="w-full rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-torii">Simpan Beranda</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="profileModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 px-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl border border-border bg-paper p-6 shadow-2xl sm:p-8">
+      <div class="mb-6 flex items-center justify-between"><h2 class="font-serif text-2xl">Edit Profil Penulis</h2><button id="closeProfileModal" type="button" class="text-2xl leading-none text-muted">&times;</button></div>
+      <form id="profileForm" class="space-y-4">
+        <input name="name" required placeholder="Nama penulis" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <textarea name="bio" required rows="3" placeholder="Bio singkat penulis" class="w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></textarea>
+        <div id="currentProfilePhotoWrap" class="hidden">
+          <img id="currentProfilePhoto" alt="Foto profil saat ini" class="mb-2 h-24 w-24 rounded-full object-cover">
+          <label class="inline-flex items-center gap-2 text-xs text-muted"><input name="removeImage" type="checkbox"> Hapus foto profil</label>
+        </div>
+        <div>
+          <label for="profileImageFile" class="mb-1 block text-xs font-medium text-ink">Foto profil baru (opsional)</label>
+          <input id="profileImageFile" name="image" type="file" accept="image/*" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-3 file:py-1 file:text-xs file:text-paper">
+        </div>
+        <button class="w-full rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-torii">Simpan Profil</button>
       </form>
     </div>
   </div>
@@ -180,11 +228,24 @@
     const SUPABASE_URL = "https://ueoluttikhmnslfuffob.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3_CRaHi6tCMZasqWhU_3VA_q6tO-LUp";
     const PHOTO_BUCKET = "bayu-journey";
+    const DEFAULT_HOME = {
+      hero_title: "Di Bawah Bayang-Bayang & Sudut Negeri Sakura",
+      hero_description: "Catatan menyusuri kota klasik, kuil bersejarah, pegunungan Alpen Jepang, dan sudut tenang yang meninggalkan cerita.",
+      hero_image_path: null,
+      hero_image_url: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1600&q=80",
+      author_name: "Bayu",
+      author_bio: "Jurnal perjalanan pribadi menjelajahi kota, kuil, dan pegunungan di Jepang.",
+      author_photo_path: null,
+      author_photo_url: null
+    };
     const database = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
     let stories = [];
+    let homeSettings = { ...DEFAULT_HOME };
     let activeCity = "Semua";
     let currentUser = null;
     let isOwner = false;
+    let homeSettingsReady = false;
+    const appErrors = new Map();
 
     function escapeHtml(value) {
       return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -200,6 +261,25 @@
         day: "2-digit", month: "long", year: "numeric"
       });
       return { id: row.id, title: row.title, city: row.city, date, dateValue: row.visit_date, excerpt: row.excerpt, image: photo, imagePath: row.image_path };
+    }
+
+    function applyHomeSettings(settings) {
+      document.querySelector("#heroTitle").textContent = settings.hero_title;
+      document.querySelector("#heroDescription").textContent = settings.hero_description;
+      const image = settings.hero_image_path
+        ? database.storage.from(PHOTO_BUCKET).getPublicUrl(settings.hero_image_path).data.publicUrl
+        : settings.hero_image_url;
+      const heroImage = document.querySelector("#heroImage");
+      heroImage.classList.toggle("hidden", !image);
+      if (image) heroImage.src = image;
+      document.querySelector("#authorName").textContent = settings.author_name;
+      document.querySelector("#authorBio").textContent = settings.author_bio;
+      const authorPhoto = settings.author_photo_path
+        ? database.storage.from(PHOTO_BUCKET).getPublicUrl(settings.author_photo_path).data.publicUrl
+        : settings.author_photo_url;
+      const authorPhotoElement = document.querySelector("#authorPhoto");
+      authorPhotoElement.classList.toggle("hidden", !authorPhoto);
+      if (authorPhoto) authorPhotoElement.src = authorPhoto;
     }
 
     function card(story) {
@@ -225,26 +305,57 @@
     }
 
     function showError(message) {
+      appErrors.set(message.key || "general", message.text || message);
       const banner = document.querySelector("#dataError");
-      banner.textContent = message;
+      banner.textContent = [...appErrors.values()].join(" ");
       banner.classList.remove("hidden");
+    }
+
+    function clearError(key) {
+      appErrors.delete(key);
+      const banner = document.querySelector("#dataError");
+      banner.textContent = [...appErrors.values()].join(" ");
+      banner.classList.toggle("hidden", appErrors.size === 0);
     }
 
     async function loadStories() {
       const { data, error } = await database.from("stories").select("*").order("visit_date", { ascending: false });
       if (error) {
         stories = [];
-        showError(`Cerita belum dapat dimuat. Pastikan setup Supabase sudah dijalankan. ${error.message}`);
+        showError({ key: "stories", text: `Cerita belum dapat dimuat. Pastikan setup Supabase sudah dijalankan. ${error.message}` });
       } else {
-        document.querySelector("#dataError").classList.add("hidden");
+        clearError("stories");
         stories = data.map(mapStory);
       }
       render();
     }
 
+    async function loadHomeSettings() {
+      const { data, error } = await database.from("site_settings").select("*").eq("id", 1).maybeSingle();
+      if (error || !data) {
+        homeSettingsReady = false;
+        homeSettings = { ...DEFAULT_HOME };
+        applyHomeSettings(homeSettings);
+        if (isOwner) {
+          showError({
+            key: "home",
+            text: `Pengaturan Beranda belum siap. Jalankan file supabase-home-settings.sql di SQL Editor. ${error?.message ?? ""}`
+          });
+        }
+      } else {
+        homeSettingsReady = true;
+        homeSettings = data;
+        applyHomeSettings(homeSettings);
+        clearError("home");
+      }
+      updateAuthUI();
+    }
+
     function updateAuthUI() {
       document.querySelector("#loginBtn").textContent = isOwner ? "Keluar" : "Masuk";
       document.querySelector("#addBtn").classList.toggle("hidden", !isOwner);
+      document.querySelector("#editHomeBtn").classList.toggle("hidden", !isOwner || !homeSettingsReady);
+      document.querySelector("#editProfileBtn").classList.toggle("hidden", !isOwner || !homeSettingsReady);
       render();
     }
 
@@ -254,13 +365,14 @@
       if (currentUser) {
         const { data, error } = await database.rpc("is_site_admin");
         if (error) {
-          showError(`Gagal memeriksa akses pemilik. ${error.message}`);
+          showError({ key: "auth", text: `Gagal memeriksa akses pemilik. ${error.message}` });
         } else {
           isOwner = data === true;
+          clearError("auth");
         }
       }
       updateAuthUI();
-      await loadStories();
+      await Promise.all([loadStories(), loadHomeSettings()]);
     }
 
     function showView(route) {
@@ -289,6 +401,17 @@
       return blob;
     }
 
+    async function uploadImage(file) {
+      const blob = await prepareImage(file);
+      const path = `${crypto.randomUUID()}.jpg`;
+      const { error } = await database.storage.from(PHOTO_BUCKET).upload(path, blob, {
+        contentType: "image/jpeg",
+        cacheControl: "31536000"
+      });
+      if (error) throw error;
+      return path;
+    }
+
     document.querySelectorAll("[data-route]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); showView(el.dataset.route); history.replaceState(null, "", `#${el.dataset.route}`); }));
     document.querySelector("#menuBtn").addEventListener("click", () => document.querySelector("#mobileNav").classList.toggle("hidden"));
     document.querySelector("#filters").addEventListener("click", e => { const b = e.target.closest("[data-city]"); if (!b) return; activeCity = b.dataset.city; render(); });
@@ -299,6 +422,38 @@
     const loginModal = document.querySelector("#loginModal");
     function openLoginModal() { loginModal.classList.remove("hidden"); loginModal.classList.add("flex"); }
     function closeLoginModal() { loginModal.classList.add("hidden"); loginModal.classList.remove("flex"); }
+    const homeModal = document.querySelector("#homeModal");
+    const profileModal = document.querySelector("#profileModal");
+    function openHomeModal() {
+      const form = document.querySelector("#homeForm");
+      form.reset();
+      form.elements.title.value = homeSettings.hero_title;
+      form.elements.description.value = homeSettings.hero_description;
+      form.elements.removeImage.checked = false;
+      const currentPhoto = homeSettings.hero_image_path
+        ? database.storage.from(PHOTO_BUCKET).getPublicUrl(homeSettings.hero_image_path).data.publicUrl
+        : homeSettings.hero_image_url;
+      document.querySelector("#currentHeroPhotoWrap").classList.toggle("hidden", !currentPhoto);
+      if (currentPhoto) document.querySelector("#currentHeroPhoto").src = currentPhoto;
+      homeModal.classList.remove("hidden");
+      homeModal.classList.add("flex");
+    }
+    function closeHomeModal() { homeModal.classList.add("hidden"); homeModal.classList.remove("flex"); }
+    function openProfileModal() {
+      const form = document.querySelector("#profileForm");
+      form.reset();
+      form.elements.name.value = homeSettings.author_name;
+      form.elements.bio.value = homeSettings.author_bio;
+      form.elements.removeImage.checked = false;
+      const currentPhoto = homeSettings.author_photo_path
+        ? database.storage.from(PHOTO_BUCKET).getPublicUrl(homeSettings.author_photo_path).data.publicUrl
+        : homeSettings.author_photo_url;
+      document.querySelector("#currentProfilePhotoWrap").classList.toggle("hidden", !currentPhoto);
+      if (currentPhoto) document.querySelector("#currentProfilePhoto").src = currentPhoto;
+      profileModal.classList.remove("hidden");
+      profileModal.classList.add("flex");
+    }
+    function closeProfileModal() { profileModal.classList.add("hidden"); profileModal.classList.remove("flex"); }
 
     function openStoryModal(story = null) {
       const form = document.querySelector("#storyForm");
@@ -318,10 +473,16 @@
     }
 
     document.querySelector("#addBtn").addEventListener("click", () => openStoryModal());
+    document.querySelector("#editHomeBtn").addEventListener("click", openHomeModal);
+    document.querySelector("#editProfileBtn").addEventListener("click", openProfileModal);
     document.querySelector("#closeModal").addEventListener("click", closeModal);
     document.querySelector("#closeLoginModal").addEventListener("click", closeLoginModal);
+    document.querySelector("#closeHomeModal").addEventListener("click", closeHomeModal);
+    document.querySelector("#closeProfileModal").addEventListener("click", closeProfileModal);
     modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
     loginModal.addEventListener("click", e => { if (e.target === loginModal) closeLoginModal(); });
+    homeModal.addEventListener("click", e => { if (e.target === homeModal) closeHomeModal(); });
+    profileModal.addEventListener("click", e => { if (e.target === profileModal) closeProfileModal(); });
     document.querySelector("#loginBtn").addEventListener("click", async () => {
       if (!isOwner) return openLoginModal();
       const { error } = await database.auth.signOut();
@@ -367,13 +528,7 @@
       let uploadedPath = null;
       try {
         if (file instanceof File && file.size > 0) {
-          const blob = await prepareImage(file);
-          uploadedPath = `${crypto.randomUUID()}.jpg`;
-          const { error: uploadError } = await database.storage.from(PHOTO_BUCKET).upload(uploadedPath, blob, {
-            contentType: "image/jpeg",
-            cacheControl: "31536000"
-          });
-          if (uploadError) throw uploadError;
+          uploadedPath = await uploadImage(file);
           imagePath = uploadedPath;
         }
         const record = {
@@ -402,6 +557,76 @@
       await loadStories();
       showView("perjalanan");
       history.replaceState(null, "", "#perjalanan");
+    });
+
+    document.querySelector("#homeForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!isOwner || !homeSettingsReady) return alert("Pengaturan Beranda belum siap.");
+      const data = new FormData(e.target);
+      const file = data.get("image");
+      const oldPath = homeSettings.hero_image_path;
+      let heroImagePath = data.get("removeImage") ? null : oldPath;
+      let heroImageUrl = data.get("removeImage") ? null : homeSettings.hero_image_url;
+      let uploadedPath = null;
+      try {
+        if (file instanceof File && file.size > 0) {
+          uploadedPath = await uploadImage(file);
+          heroImagePath = uploadedPath;
+          heroImageUrl = null;
+        }
+        const { error } = await database.from("site_settings").update({
+          hero_title: data.get("title"),
+          hero_description: data.get("description"),
+          hero_image_path: heroImagePath,
+          hero_image_url: heroImageUrl
+        }).eq("id", 1);
+        if (error) throw error;
+      } catch (error) {
+        if (uploadedPath) await database.storage.from(PHOTO_BUCKET).remove([uploadedPath]);
+        alert(`Beranda gagal disimpan: ${error instanceof Error ? error.message : "Terjadi kesalahan."}`);
+        return;
+      }
+      if (oldPath && oldPath !== heroImagePath) {
+        const { error } = await database.storage.from(PHOTO_BUCKET).remove([oldPath]);
+        if (error) showError({ key: "storage", text: `Beranda tersimpan, tetapi foto lama belum berhasil dihapus. ${error.message}` });
+      }
+      closeHomeModal();
+      await loadHomeSettings();
+    });
+
+    document.querySelector("#profileForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!isOwner || !homeSettingsReady) return alert("Pengaturan profil belum siap.");
+      const data = new FormData(e.target);
+      const file = data.get("image");
+      const oldPath = homeSettings.author_photo_path;
+      let authorPhotoPath = data.get("removeImage") ? null : oldPath;
+      let authorPhotoUrl = data.get("removeImage") ? null : homeSettings.author_photo_url;
+      let uploadedPath = null;
+      try {
+        if (file instanceof File && file.size > 0) {
+          uploadedPath = await uploadImage(file);
+          authorPhotoPath = uploadedPath;
+          authorPhotoUrl = null;
+        }
+        const { error } = await database.from("site_settings").update({
+          author_name: data.get("name"),
+          author_bio: data.get("bio"),
+          author_photo_path: authorPhotoPath,
+          author_photo_url: authorPhotoUrl
+        }).eq("id", 1);
+        if (error) throw error;
+      } catch (error) {
+        if (uploadedPath) await database.storage.from(PHOTO_BUCKET).remove([uploadedPath]);
+        alert(`Profil gagal disimpan: ${error instanceof Error ? error.message : "Terjadi kesalahan."}`);
+        return;
+      }
+      if (oldPath && oldPath !== authorPhotoPath) {
+        const { error } = await database.storage.from(PHOTO_BUCKET).remove([oldPath]);
+        if (error) showError({ key: "storage", text: `Profil tersimpan, tetapi foto lama belum berhasil dihapus. ${error.message}` });
+      }
+      closeProfileModal();
+      await loadHomeSettings();
     });
 
     document.querySelector("#deleteStoryBtn").addEventListener("click", async () => {

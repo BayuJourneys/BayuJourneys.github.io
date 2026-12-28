@@ -1,6 +1,7 @@
 -- Run this once in Supabase SQL Editor.
 -- Replace OWNER_EMAIL_HERE with the email used for the owner's Supabase login.
 -- Create that owner account first in Supabase Authentication > Users.
+-- Then run supabase-home-settings.sql to enable editing the homepage and author profile.
 
 create table if not exists public.stories (
   id uuid primary key default gen_random_uuid(),
