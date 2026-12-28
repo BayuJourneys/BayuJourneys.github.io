@@ -257,6 +257,18 @@
     </div>
   </div>
 
+  <div id="galleryFolderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 px-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl border border-border bg-paper p-6 shadow-2xl sm:p-8">
+      <div class="mb-6 flex items-center justify-between"><h2 class="font-serif text-2xl">Edit Album Foto</h2><button id="closeGalleryFolderModal" type="button" class="text-2xl leading-none text-muted">&times;</button></div>
+      <form id="galleryFolderForm" class="space-y-4">
+        <input name="oldName" type="hidden">
+        <input name="name" required placeholder="Nama album, contoh: Fuji" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <button class="w-full rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-torii">Simpan Nama Album</button>
+        <button id="deleteGalleryFolderBtn" type="button" class="w-full rounded-full border border-red-200 px-5 py-3 text-sm font-medium text-red-700 hover:bg-red-50">Hapus Semua Foto Album</button>
+      </form>
+    </div>
+  </div>
+
   <div id="lightboxModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-ink/90 px-4 backdrop-blur-sm">
     <button id="closeLightbox" type="button" class="absolute right-5 top-5 text-3xl text-white" aria-label="Tutup">&times;</button>
     <div class="w-full max-w-5xl text-center"><img id="lightboxImage" alt="" class="mx-auto max-h-[78vh] rounded-2xl object-contain"><p id="lightboxCaption" class="mt-4 text-sm text-paper"></p></div>
@@ -526,6 +538,7 @@
         const cover = photos[0];
         return `
           <article class="card group relative cursor-pointer overflow-hidden rounded-2xl border border-border bg-white" data-open-gallery-folder="${escapeHtml(location)}">
+            ${isOwner ? `<button type="button" data-edit-gallery-folder="${escapeHtml(location)}" class="absolute right-3 top-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-xs font-medium text-ink shadow hover:text-torii">Edit Album</button>` : ""}
             ${cover ? `<div class="aspect-[4/3] overflow-hidden"><img src="${escapeHtml(cover.url)}" alt="${escapeHtml(location)}" class="h-full w-full object-cover"></div>` : ""}
             <div class="p-5"><p class="text-[10px] uppercase tracking-[.15em] text-torii">Album</p><h3 class="mt-1 font-serif text-xl">${escapeHtml(location)}</h3><p class="mt-2 text-sm text-muted">${photos.length} foto</p></div>
           </article>`;
@@ -661,6 +674,7 @@
     const profileModal = document.querySelector("#profileModal");
     const galleryModal = document.querySelector("#galleryModal");
     const lightboxModal = document.querySelector("#lightboxModal");
+    const galleryFolderModal = document.querySelector("#galleryFolderModal");
     function openHomeModal() {
       const form = document.querySelector("#homeForm");
       form.reset();
@@ -727,6 +741,14 @@
     }
     function closeGalleryModal() { galleryModal.classList.add("hidden"); galleryModal.classList.remove("flex"); }
     function closeLightbox() { lightboxModal.classList.add("hidden"); lightboxModal.classList.remove("flex"); }
+    function openGalleryFolderModal(location) {
+      const form = document.querySelector("#galleryFolderForm");
+      form.elements.oldName.value = location;
+      form.elements.name.value = location;
+      galleryFolderModal.classList.remove("hidden");
+      galleryFolderModal.classList.add("flex");
+    }
+    function closeGalleryFolderModal() { galleryFolderModal.classList.add("hidden"); galleryFolderModal.classList.remove("flex"); }
 
     function openStoryModal(story = null) {
       const form = document.querySelector("#storyForm");
@@ -758,12 +780,14 @@
     document.querySelector("#closeProfileModal").addEventListener("click", closeProfileModal);
     document.querySelector("#closeGalleryModal").addEventListener("click", closeGalleryModal);
     document.querySelector("#closeLightbox").addEventListener("click", closeLightbox);
+    document.querySelector("#closeGalleryFolderModal").addEventListener("click", closeGalleryFolderModal);
     modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
     loginModal.addEventListener("click", e => { if (e.target === loginModal) closeLoginModal(); });
     homeModal.addEventListener("click", e => { if (e.target === homeModal) closeHomeModal(); });
     profileModal.addEventListener("click", e => { if (e.target === profileModal) closeProfileModal(); });
     galleryModal.addEventListener("click", e => { if (e.target === galleryModal) closeGalleryModal(); });
     lightboxModal.addEventListener("click", e => { if (e.target === lightboxModal) closeLightbox(); });
+    galleryFolderModal.addEventListener("click", e => { if (e.target === galleryFolderModal) closeGalleryFolderModal(); });
     document.querySelector("#loginBtn").addEventListener("click", async () => {
       if (!isOwner) return openLoginModal();
       const { error } = await database.auth.signOut();
@@ -795,6 +819,12 @@
       if (story) openStoryModal(story);
     });
     document.addEventListener("click", e => {
+      const editFolderButton = e.target.closest("[data-edit-gallery-folder]");
+      if (editFolderButton) {
+        if (!isOwner) return;
+        openGalleryFolderModal(editFolderButton.dataset.editGalleryFolder);
+        return;
+      }
       const folder = e.target.closest("[data-open-gallery-folder]");
       if (folder) {
         activeGalleryLocation = folder.dataset.openGalleryFolder;
@@ -1065,6 +1095,49 @@
       }
       await database.storage.from(PHOTO_BUCKET).remove([photo.imagePath]);
       closeGalleryModal();
+      await loadGallery();
+    });
+
+    document.querySelector("#galleryFolderForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!isOwner) return alert("Masuk sebagai pemilik untuk mengubah album.");
+      const data = new FormData(e.target);
+      const oldName = data.get("oldName");
+      const newName = data.get("name").trim();
+      if (!newName) return;
+      const photos = galleryPhotos.filter(photo => photo.location === oldName);
+      try {
+        for (const photo of photos) {
+          const { error } = await database.from("gallery_photos").update({ location: newName }).eq("id", photo.id);
+          if (error) throw error;
+        }
+      } catch (error) {
+        alert(`Nama album gagal diubah: ${error instanceof Error ? error.message : "Terjadi kesalahan."}`);
+        return;
+      }
+      if (activeGalleryLocation === oldName) activeGalleryLocation = newName;
+      closeGalleryFolderModal();
+      await loadGallery();
+    });
+
+    document.querySelector("#deleteGalleryFolderBtn").addEventListener("click", async () => {
+      if (!isOwner) return;
+      const form = document.querySelector("#galleryFolderForm");
+      const location = form.elements.oldName.value;
+      const photos = galleryPhotos.filter(photo => photo.location === location);
+      if (!confirm(`Hapus seluruh album "${location}" beserta ${photos.length} foto?`)) return;
+      try {
+        for (const photo of photos) {
+          const { error } = await database.from("gallery_photos").delete().eq("id", photo.id);
+          if (error) throw error;
+        }
+        await database.storage.from(PHOTO_BUCKET).remove(photos.map(photo => photo.imagePath));
+      } catch (error) {
+        alert(`Album gagal dihapus: ${error instanceof Error ? error.message : "Terjadi kesalahan."}`);
+        return;
+      }
+      if (activeGalleryLocation === location) activeGalleryLocation = null;
+      closeGalleryFolderModal();
       await loadGallery();
     });
 
