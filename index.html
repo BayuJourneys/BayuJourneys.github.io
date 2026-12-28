@@ -70,27 +70,27 @@
           <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent"></div>
           <button id="editHomeBtn" type="button" class="absolute right-4 top-4 z-20 hidden rounded-full bg-white/95 px-4 py-2 text-xs font-medium text-ink shadow hover:text-torii">Edit Beranda</button>
           <div class="relative z-10 max-w-2xl p-6 sm:p-10 md:p-12">
-            <div class="mb-3 flex items-center gap-2 text-[11px] uppercase tracking-[.22em] text-paper/80"><span class="h-1.5 w-1.5 rounded-full bg-torii"></span>Jurnal Perjalanan Pribadi</div>
+            <div class="mb-3 flex items-center gap-2 text-[11px] uppercase tracking-[.22em] text-paper/80"><span class="h-1.5 w-1.5 rounded-full bg-torii"></span><span id="heroEyebrow">Jurnal Perjalanan Pribadi</span></div>
             <h1 id="heroTitle" class="mb-4 font-serif text-4xl leading-tight sm:text-5xl">Di Bawah Bayang-Bayang &amp; Sudut Negeri Sakura</h1>
             <p id="heroDescription" class="mb-7 max-w-xl text-sm leading-relaxed text-paper/80 sm:text-base">Catatan menyusuri kota klasik, kuil bersejarah, pegunungan Alpen Jepang, dan sudut tenang yang meninggalkan cerita.</p>
             <div class="flex flex-wrap gap-3">
-              <a href="#perjalanan" data-route="perjalanan" class="rounded-full bg-paper px-6 py-3 text-xs font-medium text-ink hover:bg-torii hover:text-paper sm:text-sm">Mulai Menjelajahi →</a>
-              <a href="#galeri" data-route="galeri" class="rounded-full border border-paper/40 bg-white/10 px-6 py-3 text-xs font-medium backdrop-blur sm:text-sm">Lihat Galeri</a>
+              <a id="heroExploreLink" href="#perjalanan" data-route="perjalanan" class="rounded-full bg-paper px-6 py-3 text-xs font-medium text-ink hover:bg-torii hover:text-paper sm:text-sm">Mulai Menjelajahi →</a>
+              <a id="heroGalleryLink" href="#galeri" data-route="galeri" class="rounded-full border border-paper/40 bg-white/10 px-6 py-3 text-xs font-medium backdrop-blur sm:text-sm">Lihat Galeri</a>
             </div>
           </div>
         </div>
 
         <div class="mt-8 grid grid-cols-2 gap-4 sm:mt-10 md:grid-cols-4">
-          <div class="rounded-2xl border border-border bg-white p-5"><p id="storyCount" class="font-serif text-4xl">7</p><p class="mt-1 text-xs uppercase tracking-[.15em] text-muted">Catatan Cerita</p></div>
-          <div class="rounded-2xl border border-border bg-white p-5"><p class="font-serif text-4xl">6+</p><p class="mt-1 text-xs uppercase tracking-[.15em] text-muted">Destinasi Ikonik</p></div>
-          <div class="rounded-2xl border border-border bg-white p-5"><p class="font-serif text-4xl">4</p><p class="mt-1 text-xs uppercase tracking-[.15em] text-muted">Musim Jepang</p></div>
-          <div class="rounded-2xl border border-border bg-white p-5"><p class="font-serif text-4xl text-torii">∞</p><p class="mt-1 text-xs uppercase tracking-[.15em] text-muted">Kenangan</p></div>
+          <div class="rounded-2xl border border-border bg-white p-5"><p id="storyCount" class="font-serif text-4xl">0</p><p id="storyCountLabel" class="mt-1 text-xs uppercase tracking-[.15em] text-muted">Catatan Cerita</p></div>
+          <div class="rounded-2xl border border-border bg-white p-5"><p id="destinationCount" class="font-serif text-4xl">6+</p><p id="destinationLabel" class="mt-1 text-xs uppercase tracking-[.15em] text-muted">Destinasi Ikonik</p></div>
+          <div class="rounded-2xl border border-border bg-white p-5"><p id="seasonCount" class="font-serif text-4xl">4</p><p id="seasonLabel" class="mt-1 text-xs uppercase tracking-[.15em] text-muted">Musim Jepang</p></div>
+          <div class="rounded-2xl border border-border bg-white p-5"><p id="memoryCount" class="font-serif text-4xl text-torii">∞</p><p id="memoryLabel" class="mt-1 text-xs uppercase tracking-[.15em] text-muted">Kenangan</p></div>
         </div>
 
         <div class="mt-14 sm:mt-16">
           <div class="mb-8 flex items-end justify-between">
-            <div><p class="mb-1 text-[11px] font-medium uppercase tracking-[.2em] text-torii">Terbaru di Jurnal</p><h2 class="font-serif text-3xl">Cerita Terbaru</h2></div>
-            <a href="#perjalanan" data-route="perjalanan" class="text-xs text-muted hover:text-torii sm:text-sm">Lihat semua →</a>
+            <div><p id="latestEyebrow" class="mb-1 text-[11px] font-medium uppercase tracking-[.2em] text-torii">Terbaru di Jurnal</p><h2 id="latestTitle" class="font-serif text-3xl">Cerita Terbaru</h2></div>
+            <a id="latestLink" href="#perjalanan" data-route="perjalanan" class="text-xs text-muted hover:text-torii sm:text-sm">Lihat semua →</a>
           </div>
           <div id="featured" class="grid gap-8 md:grid-cols-3"></div>
         </div>
@@ -100,7 +100,7 @@
     <section id="perjalanan" class="view">
       <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
         <div class="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div><p class="mb-2 text-[11px] font-medium uppercase tracking-[.2em] text-torii">Arsip Cerita</p><h1 class="mb-2 font-serif text-4xl sm:text-5xl">Semua Perjalanan</h1><p class="max-w-xl text-sm text-muted">Kumpulan catatan tempat, suasana, dan tips kecil dari setiap langkah di Jepang.</p></div>
+          <div><p id="journeyEyebrow" class="mb-2 text-[11px] font-medium uppercase tracking-[.2em] text-torii">Arsip Cerita</p><h1 id="journeyTitle" class="mb-2 font-serif text-4xl sm:text-5xl">Semua Perjalanan</h1><p id="journeyDescription" class="max-w-xl text-sm text-muted">Kumpulan catatan tempat, suasana, dan tips kecil dari setiap langkah di Jepang.</p></div>
           <span id="filteredCount" class="text-xs uppercase tracking-[.18em] text-muted"></span>
         </div>
         <div id="filters" class="no-scrollbar mb-8 flex gap-2 overflow-x-auto border-b border-border pb-4"></div>
@@ -108,17 +108,38 @@
       </div>
     </section>
 
+    <section id="detail" class="view">
+      <article class="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-16">
+        <a href="#perjalanan" data-route="perjalanan" class="mb-8 inline-flex items-center gap-2 text-sm text-muted hover:text-torii">← Kembali ke Perjalanan</a>
+        <img id="detailImage" alt="" class="mb-8 hidden max-h-[480px] w-full rounded-3xl object-cover">
+        <p id="detailMeta" class="mb-3 text-xs uppercase tracking-[.18em] text-torii"></p>
+        <h1 id="detailTitle" class="mb-6 font-serif text-4xl sm:text-5xl"></h1>
+        <p id="detailDescription" class="mb-10 whitespace-pre-line text-base leading-relaxed text-muted"></p>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-border bg-white p-5"><p class="mb-2 text-[10px] uppercase tracking-[.15em] text-torii">Waktu Terbaik</p><p id="detailBestTime" class="text-sm leading-relaxed text-muted"></p></div>
+          <div class="rounded-2xl border border-border bg-white p-5"><p class="mb-2 text-[10px] uppercase tracking-[.15em] text-torii">Tips Perjalanan</p><p id="detailTips" class="whitespace-pre-line text-sm leading-relaxed text-muted"></p></div>
+        </div>
+        <div class="mt-10 flex items-center justify-between border-t border-border pt-6">
+          <button id="previousStoryBtn" type="button" class="rounded-full border border-border bg-white px-5 py-2.5 text-sm hover:border-torii hover:text-torii">← Sebelumnya</button>
+          <button id="detailEditBtn" type="button" class="hidden rounded-full bg-ink px-5 py-2.5 text-sm text-paper hover:bg-torii">Edit Cerita</button>
+          <button id="nextStoryBtn" type="button" class="rounded-full border border-border bg-white px-5 py-2.5 text-sm hover:border-torii hover:text-torii">Berikutnya →</button>
+        </div>
+      </article>
+    </section>
+
     <section id="galeri" class="view">
       <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-        <div class="mb-10"><p class="mb-2 text-[11px] font-medium uppercase tracking-[.2em] text-torii">Arsip Visual</p><h1 class="mb-2 font-serif text-4xl sm:text-5xl">Galeri Foto</h1><p class="text-sm text-muted">Sorotan perjalanan dalam beberapa gambar pilihan.</p></div>
+        <div class="mb-10"><p id="galleryEyebrow" class="mb-2 text-[11px] font-medium uppercase tracking-[.2em] text-torii">Arsip Visual</p><h1 id="galleryTitle" class="mb-2 font-serif text-4xl sm:text-5xl">Galeri Foto</h1><p id="galleryDescription" class="text-sm text-muted">Sorotan perjalanan dalam beberapa gambar pilihan.</p></div>
         <div id="galleryGrid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
       </div>
     </section>
 
     <section id="tentang" class="view">
       <div class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
-        <p class="mb-2 text-[11px] font-medium uppercase tracking-[.2em] text-torii">Tentang Jurnal</p>
-        <h1 class="mb-8 font-serif text-4xl sm:text-5xl">Bayu's Journey</h1>
+        <div class="mb-8 flex items-start justify-between gap-4">
+          <div><p id="aboutEyebrow" class="mb-2 text-[11px] font-medium uppercase tracking-[.2em] text-torii">Tentang Jurnal</p><h1 id="aboutTitle" class="font-serif text-4xl sm:text-5xl">Bayu's Journey</h1></div>
+          <button id="editSiteContentBtn" type="button" class="hidden shrink-0 rounded-full border border-border bg-white px-4 py-2 text-xs font-medium hover:text-torii">Edit Konten</button>
+        </div>
         <div class="relative mb-10 flex flex-col gap-5 rounded-3xl border border-border bg-white p-6 sm:flex-row sm:items-center sm:p-8">
           <button id="editProfileBtn" type="button" class="absolute right-4 top-4 hidden rounded-full border border-border bg-white px-3 py-1.5 text-xs font-medium text-ink hover:text-torii">Edit Profil</button>
           <img id="authorPhoto" alt="Foto profil penulis" class="hidden h-28 w-28 rounded-full object-cover">
@@ -129,16 +150,12 @@
           </div>
         </div>
         <div class="mb-10 rounded-3xl border border-border bg-white p-6 sm:p-10">
-          <p class="mb-5 font-serif text-2xl leading-relaxed">“Perjalanan terbaik bukan hanya tentang seberapa jauh kita melangkah, melainkan seberapa tenang kita mengingat setiap sudutnya.”</p>
-          <p class="text-sm leading-relaxed text-muted sm:text-base"><strong class="text-ink">Bayu's Journey</strong> mendokumentasikan kisah, pemandangan, dan catatan kecil selama menjelajahi Jepang—dari kemegahan Gunung Fuji, ketenangan Kamikochi, hingga suasana klasik Asakusa.</p>
+          <p id="aboutQuote" class="mb-5 font-serif text-2xl leading-relaxed">“Perjalanan terbaik bukan hanya tentang seberapa jauh kita melangkah, melainkan seberapa tenang kita mengingat setiap sudutnya.”</p>
+          <p id="aboutDescription" class="text-sm leading-relaxed text-muted sm:text-base"><strong class="text-ink">Bayu's Journey</strong> mendokumentasikan kisah, pemandangan, dan catatan kecil selama menjelajahi Jepang—dari kemegahan Gunung Fuji, ketenangan Kamikochi, hingga suasana klasik Asakusa.</p>
         </div>
-        <h2 class="mb-6 font-serif text-2xl">Highlight Rute Perjalanan</h2>
-        <div class="space-y-4">
-          <div class="flex items-start gap-4 rounded-2xl border border-border bg-white p-5"><span class="shrink-0 rounded-full bg-red-50 px-3 py-1 text-xs text-torii">01</span><div><h3 class="text-sm font-medium sm:text-base">Tokyo &amp; Asakusa</h3><p class="mt-1 text-sm text-muted">Menyusuri Kuil Senso-ji, gerbang Kaminarimon, dan suasana malam ibu kota.</p></div></div>
-          <div class="flex items-start gap-4 rounded-2xl border border-border bg-white p-5"><span class="shrink-0 rounded-full bg-red-50 px-3 py-1 text-xs text-torii">02</span><div><h3 class="text-sm font-medium sm:text-base">Fuji-san &amp; Daisen</h3><p class="mt-1 text-sm text-muted">Menikmati siluet simetris Gunung Fuji di timur dan "Hoki Fuji" di barat.</p></div></div>
-          <div class="flex items-start gap-4 rounded-2xl border border-border bg-white p-5"><span class="shrink-0 rounded-full bg-red-50 px-3 py-1 text-xs text-torii">03</span><div><h3 class="text-sm font-medium sm:text-base">Alpen Utara</h3><p class="mt-1 text-sm text-muted">Udara jernih Kamikochi, Kolam Taisho, dan puncak Happo-One.</p></div></div>
-        </div>
-        <div class="mt-10 flex items-center justify-between border-t border-border pt-6"><a href="mailto:halo@bayusjourney.id" class="rounded-full bg-ink px-5 py-2.5 text-xs text-paper hover:bg-torii sm:text-sm">halo@bayusjourney.id</a><span class="text-xs text-muted">Jepang · Indonesia</span></div>
+        <h2 id="routeTitle" class="mb-6 font-serif text-2xl">Highlight Rute Perjalanan</h2>
+        <div id="routeHighlights" class="space-y-4"></div>
+        <div class="mt-10 flex items-center justify-between border-t border-border pt-6"><a id="contactEmail" href="mailto:halo@bayusjourney.id" class="rounded-full bg-ink px-5 py-2.5 text-xs text-paper hover:bg-torii sm:text-sm">halo@bayusjourney.id</a><span id="contactLocation" class="text-xs text-muted">Jepang · Indonesia</span></div>
       </div>
     </section>
   </main>
@@ -158,10 +175,13 @@
 
   <div id="homeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 px-4 backdrop-blur-sm">
     <div class="w-full max-w-lg rounded-3xl border border-border bg-paper p-6 shadow-2xl sm:p-8">
-      <div class="mb-6 flex items-center justify-between"><h2 class="font-serif text-2xl">Edit Beranda</h2><button id="closeHomeModal" type="button" class="text-2xl leading-none text-muted">&times;</button></div>
-      <form id="homeForm" class="space-y-4">
+      <div class="mb-6 flex items-center justify-between"><h2 class="font-serif text-2xl">Edit Konten Website</h2><button id="closeHomeModal" type="button" class="text-2xl leading-none text-muted">&times;</button></div>
+      <form id="homeForm" class="max-h-[75vh] space-y-4 overflow-y-auto pr-1">
+        <h3 class="border-b border-border pb-2 font-medium">Beranda</h3>
+        <input name="heroEyebrow" required placeholder="Label kecil Beranda" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
         <input name="title" required placeholder="Judul Beranda" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
         <textarea name="description" required rows="3" placeholder="Deskripsi Beranda" class="w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></textarea>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2"><input name="exploreLabel" required placeholder="Tombol Jelajahi" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"><input name="galleryLabel" required placeholder="Tombol Galeri" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></div>
         <div id="currentHeroPhotoWrap" class="hidden">
           <img id="currentHeroPhoto" alt="Foto sampul saat ini" class="mb-2 max-h-40 rounded-xl object-cover">
           <label class="inline-flex items-center gap-2 text-xs text-muted"><input name="removeImage" type="checkbox"> Hapus foto sampul</label>
@@ -170,7 +190,27 @@
           <label for="heroImageFile" class="mb-1 block text-xs font-medium text-ink">Foto sampul baru (opsional)</label>
           <input id="heroImageFile" name="image" type="file" accept="image/*" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-3 file:py-1 file:text-xs file:text-paper">
         </div>
-        <button class="w-full rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-torii">Simpan Beranda</button>
+        <h3 class="border-b border-border pb-2 pt-3 font-medium">Statistik</h3>
+        <p class="text-xs text-muted">Jumlah cerita dihitung otomatis dari cerita yang tersimpan.</p>
+        <input name="storyCountLabel" required placeholder="Label jumlah cerita" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2"><input name="destinationValue" required placeholder="Angka destinasi ikonik" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"><input name="destinationLabel" required placeholder="Label destinasi ikonik" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2"><input name="seasonValue" required placeholder="Angka musim" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"><input name="seasonLabel" required placeholder="Label musim" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2"><input name="memoryValue" required placeholder="Angka kenangan" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"><input name="memoryLabel" required placeholder="Label kenangan" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></div>
+        <h3 class="border-b border-border pb-2 pt-3 font-medium">Judul dan pengantar halaman</h3>
+        <input name="latestEyebrow" required placeholder="Label cerita terbaru" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2"><input name="latestTitle" required placeholder="Judul cerita terbaru" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"><input name="latestLinkLabel" required placeholder="Tautan lihat semua" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2"><input name="journeyEyebrow" required placeholder="Label Perjalanan" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"><input name="journeyTitle" required placeholder="Judul Perjalanan" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></div>
+        <textarea name="journeyDescription" required rows="2" placeholder="Pengantar Perjalanan" class="w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></textarea>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2"><input name="galleryEyebrow" required placeholder="Label Galeri" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"><input name="galleryTitle" required placeholder="Judul Galeri" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></div>
+        <textarea name="galleryDescription" required rows="2" placeholder="Pengantar Galeri" class="w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></textarea>
+        <h3 class="border-b border-border pb-2 pt-3 font-medium">Halaman Tentang</h3>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2"><input name="aboutEyebrow" required placeholder="Label Tentang" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"><input name="aboutTitle" required placeholder="Judul Tentang" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></div>
+        <textarea name="aboutQuote" required rows="2" placeholder="Kutipan Tentang" class="w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></textarea>
+        <textarea name="aboutDescription" required rows="3" placeholder="Deskripsi Tentang" class="w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></textarea>
+        <input name="routeTitle" required placeholder="Judul highlight rute" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <div id="routeEditor" class="space-y-3"></div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2"><input name="contactEmail" type="email" required placeholder="Email kontak" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"><input name="contactLocation" required placeholder="Lokasi kontak" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></div>
+        <button class="sticky bottom-0 w-full rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-torii">Simpan Semua Konten</button>
       </form>
     </div>
   </div>
@@ -202,6 +242,8 @@
         <input name="title" required placeholder="Judul cerita" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
         <input name="city" required placeholder="Kota / Destinasi" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
         <input name="date" type="date" required class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <input name="bestTime" placeholder="Waktu terbaik berkunjung (opsional)" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <textarea name="tips" rows="2" placeholder="Tips perjalanan (opsional)" class="w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></textarea>
         <div id="currentPhotoWrap" class="hidden">
           <img id="currentPhoto" alt="Foto cerita saat ini" class="mb-2 max-h-40 rounded-xl object-cover">
           <label class="inline-flex items-center gap-2 text-xs text-muted"><input name="removeImage" type="checkbox"> Hapus foto saat ini</label>
@@ -236,7 +278,39 @@
       author_name: "Bayu",
       author_bio: "Jurnal perjalanan pribadi menjelajahi kota, kuil, dan pegunungan di Jepang.",
       author_photo_path: null,
-      author_photo_url: null
+      author_photo_url: null,
+      hero_eyebrow: "Jurnal Perjalanan Pribadi",
+      hero_explore_label: "Mulai Menjelajahi →",
+      hero_gallery_label: "Lihat Galeri",
+      story_count_label: "Catatan Cerita",
+      destination_value: "6+",
+      destination_label: "Destinasi Ikonik",
+      season_value: "4",
+      season_label: "Musim Jepang",
+      memory_value: "∞",
+      memory_label: "Kenangan",
+      latest_eyebrow: "Terbaru di Jurnal",
+      latest_title: "Cerita Terbaru",
+      latest_link_label: "Lihat semua →",
+      journey_eyebrow: "Arsip Cerita",
+      journey_title: "Semua Perjalanan",
+      journey_description: "Kumpulan catatan tempat, suasana, dan tips kecil dari setiap langkah di Jepang.",
+      gallery_eyebrow: "Arsip Visual",
+      gallery_title: "Galeri Foto",
+      gallery_description: "Sorotan perjalanan dalam beberapa gambar pilihan.",
+      about_eyebrow: "Tentang Jurnal",
+      about_title: "Bayu's Journey",
+      about_quote: "“Perjalanan terbaik bukan hanya tentang seberapa jauh kita melangkah, melainkan seberapa tenang kita mengingat setiap sudutnya.”",
+      about_description: "Bayu's Journey mendokumentasikan kisah, pemandangan, dan catatan kecil selama menjelajahi Jepang—dari kemegahan Gunung Fuji, ketenangan Kamikochi, hingga suasana klasik Asakusa.",
+      route_title: "Highlight Rute Perjalanan",
+      route_1_title: "Tokyo & Asakusa",
+      route_1_description: "Menyusuri Kuil Senso-ji, gerbang Kaminarimon, dan suasana malam ibu kota.",
+      route_2_title: "Fuji-san & Daisen",
+      route_2_description: "Menikmati siluet simetris Gunung Fuji di timur dan \"Hoki Fuji\" di barat.",
+      route_3_title: "Alpen Utara",
+      route_3_description: "Udara jernih Kamikochi, Kolam Taisho, dan puncak Happo-One.",
+      contact_email: "halo@bayusjourney.id",
+      contact_location: "Jepang · Indonesia"
     };
     const database = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
     let stories = [];
@@ -244,6 +318,7 @@
     let activeCity = "Semua";
     let currentUser = null;
     let isOwner = false;
+    let activeStoryId = null;
     let homeSettingsReady = false;
     const appErrors = new Map();
 
@@ -260,12 +335,26 @@
       const date = new Date(`${row.visit_date}T00:00:00`).toLocaleDateString("id-ID", {
         day: "2-digit", month: "long", year: "numeric"
       });
-      return { id: row.id, title: row.title, city: row.city, date, dateValue: row.visit_date, excerpt: row.excerpt, image: photo, imagePath: row.image_path };
+      return {
+        id: row.id,
+        title: row.title,
+        city: row.city,
+        date,
+        dateValue: row.visit_date,
+        excerpt: row.excerpt,
+        bestTime: row.best_time ?? "",
+        tips: row.travel_tips ?? "",
+        image: photo,
+        imagePath: row.image_path
+      };
     }
 
     function applyHomeSettings(settings) {
       document.querySelector("#heroTitle").textContent = settings.hero_title;
       document.querySelector("#heroDescription").textContent = settings.hero_description;
+      document.querySelector("#heroEyebrow").textContent = settings.hero_eyebrow;
+      document.querySelector("#heroExploreLink").textContent = settings.hero_explore_label;
+      document.querySelector("#heroGalleryLink").textContent = settings.hero_gallery_label;
       const image = settings.hero_image_path
         ? database.storage.from(PHOTO_BUCKET).getPublicUrl(settings.hero_image_path).data.publicUrl
         : settings.hero_image_url;
@@ -280,13 +369,44 @@
       const authorPhotoElement = document.querySelector("#authorPhoto");
       authorPhotoElement.classList.toggle("hidden", !authorPhoto);
       if (authorPhoto) authorPhotoElement.src = authorPhoto;
+      document.querySelector("#storyCountLabel").textContent = settings.story_count_label;
+      document.querySelector("#destinationCount").textContent = settings.destination_value;
+      document.querySelector("#destinationLabel").textContent = settings.destination_label;
+      document.querySelector("#seasonCount").textContent = settings.season_value;
+      document.querySelector("#seasonLabel").textContent = settings.season_label;
+      document.querySelector("#memoryCount").textContent = settings.memory_value;
+      document.querySelector("#memoryLabel").textContent = settings.memory_label;
+      document.querySelector("#latestEyebrow").textContent = settings.latest_eyebrow;
+      document.querySelector("#latestTitle").textContent = settings.latest_title;
+      document.querySelector("#latestLink").textContent = settings.latest_link_label;
+      document.querySelector("#journeyEyebrow").textContent = settings.journey_eyebrow;
+      document.querySelector("#journeyTitle").textContent = settings.journey_title;
+      document.querySelector("#journeyDescription").textContent = settings.journey_description;
+      document.querySelector("#galleryEyebrow").textContent = settings.gallery_eyebrow;
+      document.querySelector("#galleryTitle").textContent = settings.gallery_title;
+      document.querySelector("#galleryDescription").textContent = settings.gallery_description;
+      document.querySelector("#aboutEyebrow").textContent = settings.about_eyebrow;
+      document.querySelector("#aboutTitle").textContent = settings.about_title;
+      document.querySelector("#aboutQuote").textContent = settings.about_quote;
+      document.querySelector("#aboutDescription").textContent = settings.about_description;
+      document.querySelector("#routeTitle").textContent = settings.route_title;
+      document.querySelector("#routeHighlights").innerHTML = [1, 2, 3].map(index => `
+        <div class="flex items-start gap-4 rounded-2xl border border-border bg-white p-5">
+          <span class="shrink-0 rounded-full bg-red-50 px-3 py-1 text-xs text-torii">0${index}</span>
+          <div><h3 class="text-sm font-medium sm:text-base">${escapeHtml(settings[`route_${index}_title`])}</h3>
+          <p class="mt-1 text-sm text-muted">${escapeHtml(settings[`route_${index}_description`])}</p></div>
+        </div>`).join("");
+      const emailLink = document.querySelector("#contactEmail");
+      emailLink.textContent = settings.contact_email;
+      emailLink.href = `mailto:${settings.contact_email}`;
+      document.querySelector("#contactLocation").textContent = settings.contact_location;
     }
 
     function card(story) {
       const editButton = isOwner
         ? `<button type="button" data-edit-story="${escapeHtml(story.id)}" class="absolute right-3 top-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-xs font-medium text-ink shadow hover:text-torii">Edit</button>`
         : "";
-      return `<article class="card group relative cursor-pointer overflow-hidden rounded-2xl border border-border bg-white" data-title="${escapeHtml(story.title)}">
+      return `<article class="card group relative cursor-pointer overflow-hidden rounded-2xl border border-border bg-white" data-open-story="${escapeHtml(story.id)}" data-title="${escapeHtml(story.title)}">
         ${editButton}
         ${story.image ? `<div class="aspect-[4/3] overflow-hidden"><img src="${escapeHtml(story.image)}" alt="${escapeHtml(story.title)}" class="h-full w-full object-cover"></div>` : ""}
         <div class="p-5"><div class="mb-2 flex items-center gap-2 text-[10px] uppercase tracking-[.16em] text-torii"><span>${escapeHtml(story.city)}</span><span class="h-1 w-1 rounded-full bg-border"></span><span class="text-muted">${escapeHtml(story.date)}</span></div><h3 class="mb-2 font-serif text-xl">${escapeHtml(story.title)}</h3>${story.excerpt ? `<p class="text-sm leading-relaxed text-muted">${escapeHtml(story.excerpt)}</p>` : ""}</div>
@@ -302,6 +422,37 @@
       document.querySelector("#journeyGrid").innerHTML = filtered.map(card).join("");
       document.querySelector("#filteredCount").textContent = `${filtered.length} entri`;
       document.querySelector("#galleryGrid").innerHTML = stories.map(s => `<article class="card group relative overflow-hidden rounded-2xl border border-border bg-white">${isOwner ? `<button type="button" data-edit-story="${escapeHtml(s.id)}" class="absolute right-3 top-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-xs font-medium text-ink shadow hover:text-torii">Edit</button>` : ""}${s.image ? `<div class="aspect-[4/3] overflow-hidden"><img src="${escapeHtml(s.image)}" alt="${escapeHtml(s.title)}" class="h-full w-full object-cover"></div>` : ""}<div class="p-4"><p class="text-[10px] uppercase tracking-[.15em] text-torii">${escapeHtml(s.city)}</p><h3 class="mt-1 font-serif text-lg">${escapeHtml(s.title)}</h3></div></article>`).join("");
+      if (activeStoryId !== null && document.querySelector("#detail").classList.contains("active")) {
+        showStory(activeStoryId);
+      }
+    }
+
+    function showStory(storyId) {
+      const storyIndex = stories.findIndex(story => String(story.id) === String(storyId));
+      if (storyIndex < 0) return;
+      activeStoryId = stories[storyIndex].id;
+      const story = stories[storyIndex];
+      document.querySelector("#detailMeta").textContent = `${story.city} · ${story.date}`;
+      document.querySelector("#detailTitle").textContent = story.title;
+      document.querySelector("#detailDescription").textContent = story.excerpt;
+      document.querySelector("#detailBestTime").textContent = story.bestTime || "Belum ditambahkan.";
+      document.querySelector("#detailTips").textContent = story.tips || "Belum ditambahkan.";
+      const image = document.querySelector("#detailImage");
+      image.classList.toggle("hidden", !story.image);
+      if (story.image) {
+        image.src = story.image;
+        image.alt = story.title;
+      }
+      const index = storyIndex;
+      const previous = document.querySelector("#previousStoryBtn");
+      const next = document.querySelector("#nextStoryBtn");
+      previous.disabled = index === 0;
+      next.disabled = index === stories.length - 1;
+      previous.classList.toggle("opacity-40", previous.disabled);
+      next.classList.toggle("opacity-40", next.disabled);
+      document.querySelector("#detailEditBtn").classList.toggle("hidden", !isOwner);
+      showView("detail");
+      history.replaceState(null, "", `#cerita=${encodeURIComponent(story.id)}`);
     }
 
     function showError(message) {
@@ -356,6 +507,7 @@
       document.querySelector("#addBtn").classList.toggle("hidden", !isOwner);
       document.querySelector("#editHomeBtn").classList.toggle("hidden", !isOwner || !homeSettingsReady);
       document.querySelector("#editProfileBtn").classList.toggle("hidden", !isOwner || !homeSettingsReady);
+      document.querySelector("#editSiteContentBtn").classList.toggle("hidden", !isOwner || !homeSettingsReady);
       render();
     }
 
@@ -430,6 +582,24 @@
       form.elements.title.value = homeSettings.hero_title;
       form.elements.description.value = homeSettings.hero_description;
       form.elements.removeImage.checked = false;
+      const fields = {
+        heroEyebrow: "hero_eyebrow", exploreLabel: "hero_explore_label", galleryLabel: "hero_gallery_label",
+        storyCountLabel: "story_count_label", destinationValue: "destination_value", destinationLabel: "destination_label",
+        seasonValue: "season_value", seasonLabel: "season_label", memoryValue: "memory_value", memoryLabel: "memory_label",
+        latestEyebrow: "latest_eyebrow", latestTitle: "latest_title", latestLinkLabel: "latest_link_label",
+        journeyEyebrow: "journey_eyebrow", journeyTitle: "journey_title", journeyDescription: "journey_description",
+        galleryEyebrow: "gallery_eyebrow", galleryTitle: "gallery_title", galleryDescription: "gallery_description",
+        aboutEyebrow: "about_eyebrow", aboutTitle: "about_title", aboutQuote: "about_quote",
+        aboutDescription: "about_description", routeTitle: "route_title", contactEmail: "contact_email",
+        contactLocation: "contact_location"
+      };
+      for (const [field, setting] of Object.entries(fields)) form.elements[field].value = homeSettings[setting];
+      document.querySelector("#routeEditor").innerHTML = [1, 2, 3].map(index => `
+        <fieldset class="space-y-3 rounded-xl border border-border p-3">
+          <legend class="px-1 text-xs font-medium">Rute 0${index}</legend>
+          <input name="route${index}Title" required placeholder="Judul rute" value="${escapeHtml(homeSettings[`route_${index}_title`])}" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+          <textarea name="route${index}Description" required rows="2" placeholder="Deskripsi rute" class="w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">${escapeHtml(homeSettings[`route_${index}_description`])}</textarea>
+        </fieldset>`).join("");
       const currentPhoto = homeSettings.hero_image_path
         ? database.storage.from(PHOTO_BUCKET).getPublicUrl(homeSettings.hero_image_path).data.publicUrl
         : homeSettings.hero_image_url;
@@ -462,6 +632,8 @@
       form.elements.title.value = story?.title ?? "";
       form.elements.city.value = story?.city ?? "";
       form.elements.date.value = story?.dateValue ?? "";
+      form.elements.bestTime.value = story?.bestTime ?? "";
+      form.elements.tips.value = story?.tips ?? "";
       form.elements.excerpt.value = story?.excerpt ?? "";
       form.elements.removeImage.checked = false;
       document.querySelector("#storyModalTitle").textContent = story ? "Edit Cerita" : "Tambah Cerita Baru";
@@ -474,6 +646,7 @@
 
     document.querySelector("#addBtn").addEventListener("click", () => openStoryModal());
     document.querySelector("#editHomeBtn").addEventListener("click", openHomeModal);
+    document.querySelector("#editSiteContentBtn").addEventListener("click", openHomeModal);
     document.querySelector("#editProfileBtn").addEventListener("click", openProfileModal);
     document.querySelector("#closeModal").addEventListener("click", closeModal);
     document.querySelector("#closeLoginModal").addEventListener("click", closeLoginModal);
@@ -513,6 +686,23 @@
       const story = stories.find(item => String(item.id) === button.dataset.editStory);
       if (story) openStoryModal(story);
     });
+    document.addEventListener("click", e => {
+      if (e.target.closest("[data-edit-story]")) return;
+      const storyCard = e.target.closest("[data-open-story]");
+      if (storyCard) showStory(storyCard.dataset.openStory);
+    });
+    document.querySelector("#previousStoryBtn").addEventListener("click", () => {
+      const index = stories.findIndex(story => story.id === activeStoryId);
+      if (index > 0) showStory(stories[index - 1].id);
+    });
+    document.querySelector("#nextStoryBtn").addEventListener("click", () => {
+      const index = stories.findIndex(story => story.id === activeStoryId);
+      if (index >= 0 && index < stories.length - 1) showStory(stories[index + 1].id);
+    });
+    document.querySelector("#detailEditBtn").addEventListener("click", () => {
+      const story = stories.find(item => item.id === activeStoryId);
+      if (story && isOwner) openStoryModal(story);
+    });
 
     document.querySelector("#storyForm").addEventListener("submit", async e => {
       e.preventDefault();
@@ -535,6 +725,8 @@
           title: data.get("title"),
           city: data.get("city"),
           visit_date: data.get("date"),
+          best_time: data.get("bestTime"),
+          travel_tips: data.get("tips"),
           excerpt: data.get("excerpt"),
           image_path: imagePath
         };
@@ -555,8 +747,11 @@
       closeModal();
       activeCity = "Semua";
       await loadStories();
-      showView("perjalanan");
-      history.replaceState(null, "", "#perjalanan");
+      if (existing) showStory(existing.id);
+      else {
+        showView("perjalanan");
+        history.replaceState(null, "", "#perjalanan");
+      }
     });
 
     document.querySelector("#homeForm").addEventListener("submit", async e => {
@@ -575,10 +770,42 @@
           heroImageUrl = null;
         }
         const { error } = await database.from("site_settings").update({
+          hero_eyebrow: data.get("heroEyebrow"),
           hero_title: data.get("title"),
           hero_description: data.get("description"),
+          hero_explore_label: data.get("exploreLabel"),
+          hero_gallery_label: data.get("galleryLabel"),
           hero_image_path: heroImagePath,
-          hero_image_url: heroImageUrl
+          hero_image_url: heroImageUrl,
+          story_count_label: data.get("storyCountLabel"),
+          destination_value: data.get("destinationValue"),
+          destination_label: data.get("destinationLabel"),
+          season_value: data.get("seasonValue"),
+          season_label: data.get("seasonLabel"),
+          memory_value: data.get("memoryValue"),
+          memory_label: data.get("memoryLabel"),
+          latest_eyebrow: data.get("latestEyebrow"),
+          latest_title: data.get("latestTitle"),
+          latest_link_label: data.get("latestLinkLabel"),
+          journey_eyebrow: data.get("journeyEyebrow"),
+          journey_title: data.get("journeyTitle"),
+          journey_description: data.get("journeyDescription"),
+          gallery_eyebrow: data.get("galleryEyebrow"),
+          gallery_title: data.get("galleryTitle"),
+          gallery_description: data.get("galleryDescription"),
+          about_eyebrow: data.get("aboutEyebrow"),
+          about_title: data.get("aboutTitle"),
+          about_quote: data.get("aboutQuote"),
+          about_description: data.get("aboutDescription"),
+          route_title: data.get("routeTitle"),
+          route_1_title: data.get("route1Title"),
+          route_1_description: data.get("route1Description"),
+          route_2_title: data.get("route2Title"),
+          route_2_description: data.get("route2Description"),
+          route_3_title: data.get("route3Title"),
+          route_3_description: data.get("route3Description"),
+          contact_email: data.get("contactEmail"),
+          contact_location: data.get("contactLocation")
         }).eq("id", 1);
         if (error) throw error;
       } catch (error) {
@@ -642,12 +869,23 @@
         const { error: photoError } = await database.storage.from(PHOTO_BUCKET).remove([story.imagePath]);
         if (photoError) showError(`Cerita terhapus, tetapi foto lama belum berhasil dihapus. ${photoError.message}`);
       }
+      if (story.id === activeStoryId) {
+        activeStoryId = null;
+        showView("perjalanan");
+        history.replaceState(null, "", "#perjalanan");
+      }
       closeModal();
       await loadStories();
     });
 
     database.auth.onAuthStateChange((_event, session) => {
-      setTimeout(() => { void syncSession(session); }, 0);
+      setTimeout(() => {
+        void syncSession(session).then(() => {
+          if (initial.startsWith("cerita=")) {
+            showStory(decodeURIComponent(initial.slice("cerita=".length)));
+          }
+        });
+      }, 0);
     });
 
     const initial = location.hash.replace("#", "");
