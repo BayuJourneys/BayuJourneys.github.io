@@ -558,7 +558,7 @@
         galleryPhotos = data.map(photo => ({
           id: photo.id,
           title: photo.title,
-          location: photo.location,
+          location: photo.location?.trim() || "Galeri",
           caption: photo.caption,
           imagePath: photo.image_path,
           url: database.storage.from(PHOTO_BUCKET).getPublicUrl(photo.image_path).data.publicUrl
