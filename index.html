@@ -154,8 +154,6 @@
           <p id="aboutQuote" class="mb-5 font-serif text-2xl leading-relaxed">“Perjalanan terbaik bukan hanya tentang seberapa jauh kita melangkah, melainkan seberapa tenang kita mengingat setiap sudutnya.”</p>
           <p id="aboutDescription" class="text-sm leading-relaxed text-muted sm:text-base"><strong class="text-ink">Bayu's Journey</strong> mendokumentasikan kisah, pemandangan, dan catatan kecil selama menjelajahi Jepang—dari kemegahan Gunung Fuji, ketenangan Kamikochi, hingga suasana klasik Asakusa.</p>
         </div>
-        <h2 id="routeTitle" class="mb-6 font-serif text-2xl">Highlight Rute Perjalanan</h2>
-        <div id="routeHighlights" class="space-y-4"></div>
         <div class="mt-10 flex items-center justify-between border-t border-border pt-6"><a id="contactEmail" href="mailto:halo@bayusjourney.id" class="rounded-full bg-ink px-5 py-2.5 text-xs text-paper hover:bg-torii sm:text-sm">halo@bayusjourney.id</a><span id="contactLocation" class="text-xs text-muted">Jepang · Indonesia</span></div>
       </div>
     </section>
@@ -208,8 +206,6 @@
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2"><input name="aboutEyebrow" required placeholder="Label Tentang" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"><input name="aboutTitle" required placeholder="Judul Tentang" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></div>
         <textarea name="aboutQuote" required rows="2" placeholder="Kutipan Tentang" class="w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></textarea>
         <textarea name="aboutDescription" required rows="3" placeholder="Deskripsi Tentang" class="w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></textarea>
-        <input name="routeTitle" required placeholder="Judul highlight rute" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
-        <div id="routeEditor" class="space-y-3"></div>
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2"><input name="contactEmail" type="email" required placeholder="Email kontak" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"><input name="contactLocation" required placeholder="Lokasi kontak" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></div>
         <button class="sticky bottom-0 w-full rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-torii">Simpan Semua Konten</button>
       </form>
@@ -342,13 +338,6 @@
       about_title: "Bayu's Journey",
       about_quote: "“Perjalanan terbaik bukan hanya tentang seberapa jauh kita melangkah, melainkan seberapa tenang kita mengingat setiap sudutnya.”",
       about_description: "Bayu's Journey mendokumentasikan kisah, pemandangan, dan catatan kecil selama menjelajahi Jepang—dari kemegahan Gunung Fuji, ketenangan Kamikochi, hingga suasana klasik Asakusa.",
-      route_title: "Highlight Rute Perjalanan",
-      route_1_title: "Tokyo & Asakusa",
-      route_1_description: "Menyusuri Kuil Senso-ji, gerbang Kaminarimon, dan suasana malam ibu kota.",
-      route_2_title: "Fuji-san & Daisen",
-      route_2_description: "Menikmati siluet simetris Gunung Fuji di timur dan \"Hoki Fuji\" di barat.",
-      route_3_title: "Alpen Utara",
-      route_3_description: "Udara jernih Kamikochi, Kolam Taisho, dan puncak Happo-One.",
       contact_email: "halo@bayusjourney.id",
       contact_location: "Jepang · Indonesia"
     };
@@ -431,13 +420,6 @@
       document.querySelector("#aboutTitle").textContent = settings.about_title;
       document.querySelector("#aboutQuote").textContent = settings.about_quote;
       document.querySelector("#aboutDescription").textContent = settings.about_description;
-      document.querySelector("#routeTitle").textContent = settings.route_title;
-      document.querySelector("#routeHighlights").innerHTML = [1, 2, 3].map(index => `
-        <div class="flex items-start gap-4 rounded-2xl border border-border bg-white p-5">
-          <span class="shrink-0 rounded-full bg-red-50 px-3 py-1 text-xs text-torii">0${index}</span>
-          <div><h3 class="text-sm font-medium sm:text-base">${escapeHtml(settings[`route_${index}_title`])}</h3>
-          <p class="mt-1 text-sm text-muted">${escapeHtml(settings[`route_${index}_description`])}</p></div>
-        </div>`).join("");
       const emailLink = document.querySelector("#contactEmail");
       emailLink.textContent = settings.contact_email;
       emailLink.href = `mailto:${settings.contact_email}`;
@@ -692,16 +674,10 @@
         journeyEyebrow: "journey_eyebrow", journeyTitle: "journey_title", journeyDescription: "journey_description",
         galleryEyebrow: "gallery_eyebrow", galleryTitle: "gallery_title", galleryDescription: "gallery_description",
         aboutEyebrow: "about_eyebrow", aboutTitle: "about_title", aboutQuote: "about_quote",
-        aboutDescription: "about_description", routeTitle: "route_title", contactEmail: "contact_email",
+        aboutDescription: "about_description", contactEmail: "contact_email",
         contactLocation: "contact_location"
       };
       for (const [field, setting] of Object.entries(fields)) form.elements[field].value = homeSettings[setting];
-      document.querySelector("#routeEditor").innerHTML = [1, 2, 3].map(index => `
-        <fieldset class="space-y-3 rounded-xl border border-border p-3">
-          <legend class="px-1 text-xs font-medium">Rute 0${index}</legend>
-          <input name="route${index}Title" required placeholder="Judul rute" value="${escapeHtml(homeSettings[`route_${index}_title`])}" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
-          <textarea name="route${index}Description" required rows="2" placeholder="Deskripsi rute" class="w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">${escapeHtml(homeSettings[`route_${index}_description`])}</textarea>
-        </fieldset>`).join("");
       const currentPhoto = homeSettings.hero_image_path
         ? database.storage.from(PHOTO_BUCKET).getPublicUrl(homeSettings.hero_image_path).data.publicUrl
         : homeSettings.hero_image_url;
@@ -984,13 +960,6 @@
           about_title: data.get("aboutTitle"),
           about_quote: data.get("aboutQuote"),
           about_description: data.get("aboutDescription"),
-          route_title: data.get("routeTitle"),
-          route_1_title: data.get("route1Title"),
-          route_1_description: data.get("route1Description"),
-          route_2_title: data.get("route2Title"),
-          route_2_description: data.get("route2Description"),
-          route_3_title: data.get("route3Title"),
-          route_3_description: data.get("route3Description"),
           contact_email: data.get("contactEmail"),
           contact_location: data.get("contactLocation")
         }).eq("id", 1);
