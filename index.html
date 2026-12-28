@@ -140,6 +140,7 @@
         <input name="title" required placeholder="Judul cerita" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
         <input name="city" required placeholder="Kota / Destinasi" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
         <input name="date" type="date" required class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
+        <input name="image" type="url" placeholder="Tautan foto (opsional)" class="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii">
         <textarea name="excerpt" required rows="4" placeholder="Ringkasan perjalanan" class="w-full resize-none rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none focus:border-torii"></textarea>
         <button class="w-full rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-torii">Simpan Cerita</button>
       </form>
@@ -148,20 +149,22 @@
 
   <script>
     const defaultStories = [
-      { id: 1, title: "Sepi yang Ramai di Asakusa", city: "Tokyo", date: "14 April 2025", excerpt: "Lampion merah, aroma dupa, dan ritme pagi di gang-gang kecil sekitar Senso-ji.", image: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80" },
-      { id: 2, title: "Embun Pagi di Kawaguchiko", city: "Fuji", date: "08 April 2025", excerpt: "Di tepi danau, Fuji-san muncul perlahan ketika kabut mulai menyingkir.", image: "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=900&q=80" },
-      { id: 3, title: "Jalan Hijau Kamikochi", city: "Kamikochi", date: "22 Mei 2025", excerpt: "Udara dingin, sungai sebening kaca, dan jejak musim panas yang baru lahir.", image: "https://images.unsplash.com/photo-1493780474015-ba834fd0ce2f?auto=format&fit=crop&w=900&q=80" },
-      { id: 4, title: "Hokkaido di Bawah Salju", city: "Hokkaido", date: "18 Februari 2025", excerpt: "Angin salju menyapa, kota membisu, dan lampu-lampu kecil tetap hangat.", image: "https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=900&q=80" },
-      { id: 5, title: "Keheningan Kuil Kyoto", city: "Kyoto", date: "03 Maret 2025", excerpt: "Lorong torii yang basah hujan membawa setiap langkah menuju ketenangan.", image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80" },
-      { id: 6, title: "Langit Biru Happo-One", city: "Hakuba", date: "29 Januari 2025", excerpt: "Jejak perjalanan di atas punggung pegunungan, jauh di atas awan musim dingin.", image: "https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=900&q=80" }
+      { id: 1, title: "Sepi yang Ramai di Asakusa", city: "Tokyo", date: "14 April 2025", excerpt: "", image: "" },
+      { id: 2, title: "Embun Pagi di Kawaguchiko", city: "Fuji", date: "08 April 2025", excerpt: "", image: "" },
+      { id: 3, title: "Jalan Hijau Kamikochi", city: "Kamikochi", date: "22 Mei 2025", excerpt: "", image: "" },
+      { id: 4, title: "Hokkaido di Bawah Salju", city: "Hokkaido", date: "18 Februari 2025", excerpt: "", image: "" },
+      { id: 5, title: "Keheningan Kuil Kyoto", city: "Kyoto", date: "03 Maret 2025", excerpt: "", image: "" },
+      { id: 6, title: "Langit Biru Happo-One", city: "Hakuba", date: "29 Januari 2025", excerpt: "", image: "" }
     ];
     let stories = JSON.parse(localStorage.getItem("bayuStories") || "null") || defaultStories;
+    stories = stories.map(story => story.id >= 1 && story.id <= 6 ? { ...story, excerpt: "", image: "" } : story);
+    localStorage.setItem("bayuStories", JSON.stringify(stories));
     let activeCity = "Semua";
 
     function card(story) {
       return `<article class="card group cursor-pointer overflow-hidden rounded-2xl border border-border bg-white" data-title="${story.title}">
-        <div class="aspect-[4/3] overflow-hidden"><img src="${story.image}" alt="${story.title}" class="h-full w-full object-cover"></div>
-        <div class="p-5"><div class="mb-2 flex items-center gap-2 text-[10px] uppercase tracking-[.16em] text-torii"><span>${story.city}</span><span class="h-1 w-1 rounded-full bg-border"></span><span class="text-muted">${story.date}</span></div><h3 class="mb-2 font-serif text-xl">${story.title}</h3><p class="text-sm leading-relaxed text-muted">${story.excerpt}</p></div>
+        ${story.image ? `<div class="aspect-[4/3] overflow-hidden"><img src="${story.image}" alt="${story.title}" class="h-full w-full object-cover"></div>` : ""}
+        <div class="p-5"><div class="mb-2 flex items-center gap-2 text-[10px] uppercase tracking-[.16em] text-torii"><span>${story.city}</span><span class="h-1 w-1 rounded-full bg-border"></span><span class="text-muted">${story.date}</span></div><h3 class="mb-2 font-serif text-xl">${story.title}</h3>${story.excerpt ? `<p class="text-sm leading-relaxed text-muted">${story.excerpt}</p>` : ""}</div>
       </article>`;
     }
 
@@ -173,7 +176,7 @@
       const filtered = activeCity === "Semua" ? stories : stories.filter(s => s.city === activeCity);
       document.querySelector("#journeyGrid").innerHTML = filtered.map(card).join("");
       document.querySelector("#filteredCount").textContent = `${filtered.length} entri`;
-      document.querySelector("#galleryGrid").innerHTML = stories.map(s => `<article class="card group overflow-hidden rounded-2xl border border-border bg-white"><div class="aspect-[4/3] overflow-hidden"><img src="${s.image}" alt="${s.title}" class="h-full w-full object-cover"></div><div class="p-4"><p class="text-[10px] uppercase tracking-[.15em] text-torii">${s.city}</p><h3 class="mt-1 font-serif text-lg">${s.title}</h3></div></article>`).join("");
+      document.querySelector("#galleryGrid").innerHTML = stories.map(s => `<article class="card group overflow-hidden rounded-2xl border border-border bg-white">${s.image ? `<div class="aspect-[4/3] overflow-hidden"><img src="${s.image}" alt="${s.title}" class="h-full w-full object-cover"></div>` : ""}<div class="p-4"><p class="text-[10px] uppercase tracking-[.15em] text-torii">${s.city}</p><h3 class="mt-1 font-serif text-lg">${s.title}</h3></div></article>`).join("");
     }
 
     function showView(route) {
@@ -196,7 +199,7 @@
       e.preventDefault();
       const data = new FormData(e.target);
       const dateValue = data.get("date");
-      stories.unshift({ id: Date.now(), title: data.get("title"), city: data.get("city"), date: new Date(dateValue).toLocaleDateString("id-ID", { day:"2-digit", month:"long", year:"numeric" }), excerpt: data.get("excerpt"), image: "https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=900&q=80" });
+      stories.unshift({ id: Date.now(), title: data.get("title"), city: data.get("city"), date: new Date(dateValue).toLocaleDateString("id-ID", { day:"2-digit", month:"long", year:"numeric" }), excerpt: data.get("excerpt"), image: data.get("image") || "" });
       localStorage.setItem("bayuStories", JSON.stringify(stories));
       e.target.reset(); closeModal(); activeCity = "Semua"; render(); showView("perjalanan"); history.replaceState(null, "", "#perjalanan");
     });
